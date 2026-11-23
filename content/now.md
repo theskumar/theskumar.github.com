@@ -1,6 +1,6 @@
 +++
 title = "Now"
-eyebrow = "Updated Oct 28, 2026 · Ghaziabad"
+eyebrow = "Updated Nov 23, 2026 · Ghaziabad"
 tagline = "Now"
 lede = "What I'm up to right now."
 +++
@@ -19,12 +19,12 @@ Wrapped up as technical lead for backend and infrastructure on a C. S. Lewis pro
 
 **Research:** Reading and experimenting on how agents remember, retrieve, and get checked. Lately: deterministic compaction for long sessions (it became [Pi Pocket Blackhole](https://github.com/theskumar/pi-pocket-blackhole)), hybrid search and embeddings, and evals that measure what a human still has to fix after an agent's pass. Shorter findings land in [TIL](/til/).
 
-**Product:** Building up the product side, on the bet that code keeps getting cheaper to write and deciding what to build becomes the scarce skill. Practising problem framing and outcome metrics on client work. Reading *Inspired* and *The Mom Test* this month.
+**Product:** Building up the product side, on the bet that code keeps getting cheaper to write and deciding what to build becomes the scarce skill. Practising problem framing and outcome metrics on client work. Finished *Inspired*; working through *The Mom Test* now.
 
 **Side / learning:** Maintaining [python-dotenv](https://github.com/theskumar/python-dotenv) as time allows. Moved my TIL notes into this site, one page per note. Running my reading and notes through an agent-maintained knowledge base, and tinkering with local LLMs on Apple Silicon.
 
 **Available for:** Contracting on AI agents, agentic platforms, and backend systems. [Drop a line.](mailto:hello@saurabh-kumar.com)
 
-**Life:** Outskirts of Delhi with my wife, our son Amay, and our dog [Hachi](https://instagram.com/hachi.softysingh). Most off-hours go to keeping up with a toddler who refuses to stop playing, and learning to parent him as we go. Visited Singapore in late August.
+**Life:** Outskirts of Delhi with my wife, our son Amay, and our dog [Hachi](https://instagram.com/hachi.softysingh). Most off-hours go to keeping up with a toddler who refuses to stop playing, and learning to parent him as we go. Visited Singapore in late August. Finished Manoj Arora's *Art of Saving Money*. Planning a second home in the hills, in Dehradun, and looking at places.
 
 **Not doing:** Conference talks or meetups; the blog and TIL are where I'm putting that energy instead.
