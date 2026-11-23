@@ -38,6 +38,7 @@ draft = false  # optional
 ## URLs
 
 - Home `/` is the Writing index (`content/_index.md`, `layouts/_default/writing.html`); `/articles/` and `/blog/` redirect to it. About is `/about/` (`content/about.md`).
+- Visiting card: `/hello/` (`content/hello.md`, `layouts/_default/hello.html`, styles under "Hello" in `style.html`); `/card/` and `/me/` redirect to it. Not in the nav. A page of its own: no site header or footer (it does not use `baseof.html`). Its link preview is `static/images/hello-og.png`, a 1200×630 picture of the card front; remake it when the front changes. From 1080px wide, both sides of the card show side by side and nothing turns. The share button (and `/hello/#qr`) opens a large QR code for the page, with the link to send or copy. No phone number on the site: WhatsApp uses the contact-QR link (`wa.me/qr/…`), which hides the number.
 - Posts: `/articles/YYYY/MM/slug/`
 - Tags: `/tags/<tag>/`, index `/tags/`. One `tags` taxonomy covers Writing posts and TIL notes; use names from `data/tags.json`. Old tag URLs (`/articles/<tag>/`, `/til/tags/<tag>.html`) are redirects published by `layouts/partials/tags/legacy-redirects.html`
 - TIL notes: `/til/<unix-ts>/`. Week pages: `/til/weekly/YYYY-MM-DD.html` (for the feed; old toots link to `#anchor` there)

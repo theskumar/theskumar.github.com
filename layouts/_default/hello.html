@@ -1,0 +1,215 @@
+{{- /* /hello/: a visiting card for people outside tech (family, friends,
+       property dealers). Shared by link or QR; not in the nav. A page of its
+       own, without the site header and footer: only the card, set between the
+       site's hills (top) and waves (bottom), after ronacher.eu's postcard.
+       The QR path encodes https://saurabh-kumar.com/hello/ (segno, border 0).
+       No phone number anywhere: WhatsApp goes through its contact-QR link,
+       which hides the number (reset it in WhatsApp > Settings > QR code if
+       spam starts). */ -}}
+{{- $wa := "https://wa.me/qr/PO6NQSFID62GD1" -}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {{- partial "favicon.html" . -}}
+  <title>Saurabh Kumar · Hello</title>
+  {{- partial "seo_tags.html" . -}}
+  {{- partial "style.html" . -}}
+  {{- partial "custom_head.html" . -}}
+</head>
+<body class="page-hello">
+  <canvas class="fx-hills" id="fx-hills" aria-hidden="true"></canvas>
+  <main class="hello" id="main">
+    <h1 class="visually-hidden">Saurabh Kumar's visiting card</h1>
+    <div class="hello-scene">
+      <div class="hello-card" id="hello-card">
+        <section class="hello-side hello-front" aria-label="Front of the card">
+          <div class="hello-who">
+            <p class="hello-greet write" style="--i:1">Hello, I’m</p>
+            <p class="hello-name write" style="--i:2">Saurabh Kumar</p>
+            <p class="hello-role write" style="--i:3">Principal Engineer at Fueled<span>Formerly Director of Engineering</span></p>
+          </div>
+          {{- /* A postage stamp, kept simple (the portrait is small): perforated
+                 paper and a grey photo, with a postmark struck across its corner. */}}
+          <div class="hello-stamp" aria-hidden="true">
+            <div class="stamp"><div class="stamp-paper">
+              <div class="stamp-print"><img src="{{ "images/portrait.webp" | relURL }}" alt="" width="300" height="318"></div>
+            </div></div>
+            <svg class="postmark" viewBox="0 0 100 100">
+              <defs>
+                <path id="pm-ring" d="M50 50m-34 0a34 34 0 1 1 68 0a34 34 0 1 1-68 0"/>
+                <filter id="pm-ink" x="-20%" y="-20%" width="160%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" result="d"/>
+                  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="worn"/>
+                  <feComposite in="d" in2="worn" operator="in"/>
+                </filter>
+              </defs>
+              <g filter="url(#pm-ink)">
+                <circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="25"/>
+                <text><textPath href="#pm-ring" startOffset="2%">GHAZIABAD · DELHI NCR · INDIA ·</textPath></text>
+                <path class="pm-waves" d="M92 38q10-6 20 0t20 0t20 0M92 48q10-6 20 0t20 0t20 0M92 58q10-6 20 0t20 0t20 0"/>
+              </g>
+            </svg>
+          </div>
+          <ul class="hello-lines">
+            <li class="write" style="--i:4"><span class="lead">Message me on </span><a href="{{ $wa }}">WhatsApp</a></li>
+            <li class="write" style="--i:5"><span class="lead">or write to </span><a href="mailto:hello@saurabh-kumar.com">hello@saurabh-kumar.com</a></li>
+            <li class="write" style="--i:6"><span class="lead">Home is </span>Ghaziabad, Delhi NCR</li>
+          </ul>
+        </section>
+        <section class="hello-side hello-back" aria-label="Back of the card" inert>
+          <div class="hello-story">
+            <p class="hello-greet">A little about me</p>
+            <dl class="hello-facts">
+              <div><dt>Work</dt><dd>Building software at Fueled since 2012. These days I help teams put AI to work.</dd></div>
+              <div><dt>Home</dt><dd>With my wife, our son Amay, and Hachi the dog.</dd></div>
+              <div><dt>Next</dt><dd>A second home in the hills, in Dehradun.</dd></div>
+            </dl>
+          </div>
+          {{- /* The places, drawn as a route: the line draws on when the card turns. */}}
+          <div class="hello-route">
+            <svg viewBox="0 0 500 24" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M50 12C85 5 115 19 150 12S215 5 250 12S315 19 350 12"/>
+              <path class="to-next" d="M350 12C385 4 415 17 450 12"/>
+            </svg>
+            <ol aria-label="Where I have lived">
+              <li style="--n:0"><span class="dot"></span><b>Gaya</b><i>born</i></li>
+              <li style="--n:1"><span class="dot"></span><b>Delhi</b><i>school</i></li>
+              <li style="--n:2"><span class="dot"></span><b>Noida</b><i>work</i></li>
+              <li style="--n:3" class="is-home"><span class="dot"></span><b>Ghaziabad</b><i>home</i></li>
+              <li style="--n:4" class="is-next"><svg class="peaks" viewBox="0 0 22 14" aria-hidden="true"><path d="M1 13 7.5 3.5l3.2 4.6L14 2l7 11"/></svg><b>Dehradun</b><i>next</i></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+    </div>
+    <button class="hello-turn write" style="--i:7" id="hello-turn" type="button" aria-controls="hello-card" aria-pressed="false">
+      <span class="to-back">turn it over</span><span class="to-front">turn it back</span>
+      <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.4C6 5.4 11 6.8 17.6 5.9M13.6 2.2c1.4 1.4 2.8 2.6 4.3 3.7-1.6 1.1-3 2.4-4.5 3.9"/></svg>
+    </button>
+    <div class="hello-actions write" style="--i:8">
+      <a class="btn btn-primary hello-cta" href="{{ $wa }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Message on WhatsApp</a>
+      <button class="btn btn-ghost hello-share" id="hello-share" type="button" aria-haspopup="dialog" aria-label="Share this card">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12.5V20h14v-7.5"/></svg>
+      </button>
+    </div>
+  </main>
+  {{- /* Passing the card on: a large, flat code to scan from this screen, and
+         the link to send or copy. The share button opens it; so does /hello/#qr
+         (a home-screen shortcut for showing it in person). */}}
+  <dialog class="hello-scan" id="hello-scan" aria-labelledby="hello-scan-title">
+    <p class="hello-scan-title" id="hello-scan-title" tabindex="-1" autofocus>Scan to open my card</p>
+    <svg viewBox="-3 -3 31 31" shape-rendering="crispEdges" role="img" aria-label="QR code for saurabh-kumar.com/hello"><path d="M0 0.5h7m3 0h1m2 0h1m4 0h7m-25 1h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-15 1h1m3 0h1m1 0h1m-17 1h2m3 0h3m4 0h3m5 0h2m-22 1h3m1 0h1m2 0h5m2 0h3m2 0h5m-24 1h1m1 0h5m3 0h1m1 0h1m2 0h1m2 0h4m1 0h2m-24 1h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m-25 1h1m1 0h9m1 0h1m3 0h1m1 0h1m5 0h1m-25 1h4m1 0h1m3 0h1m1 0h1m2 0h4m1 0h1m3 0h1m-24 1h1m2 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h5m1 0h2m-25 1h1m1 0h3m3 0h1m1 0h2m2 0h6m1 0h2m1 0h1m-25 1h1m2 0h1m1 0h3m1 0h1m1 0h3m1 0h6m1 0h1m-15 1h2m1 0h3m2 0h1m3 0h1m-21 1h7m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h1m4 0h2m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m1 0h10m1 0h1m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m2 0h5m-19 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m3 0h2m1 0h1m-25 1h1m5 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m3 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m3 0h2m3 0h1m2 0h1" stroke="currentColor"/></svg>
+    <p class="hello-scan-url">saurabh-kumar.com/hello</p>
+    <div class="hello-scan-actions">
+      <button class="btn btn-primary" id="hello-send" type="button" hidden>Send link</button>
+      <button class="btn btn-ghost" id="hello-copy" type="button">Copy link</button>
+    </div>
+    <form method="dialog"><button class="hello-scan-close" type="submit" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+  </dialog>
+  <footer class="hello-sign">
+    <a href="{{ "" | relURL }}">saurabh-kumar.com</a><span aria-hidden="true">·</span><a href="{{ "about/" | relURL }}">the longer story</a>
+  </footer>
+  <canvas class="fx-waves" id="fx-waves" aria-hidden="true"></canvas>
+  <script>
+    (function () {
+      var card = document.getElementById('hello-card'), turn = document.getElementById('hello-turn');
+      var sides = card.querySelectorAll('.hello-side');
+      // On a wide screen both sides lie side by side: nothing to turn.
+      var wide = matchMedia('(min-width: 1080px)');
+      function sync() {
+        var on = card.classList.contains('is-flipped');
+        sides[0].inert = !wide.matches && on; sides[1].inert = !wide.matches && !on;
+      }
+      wide.addEventListener('change', sync); sync();
+      function flip() {
+        if (wide.matches) return;
+        var on = card.classList.toggle('is-flipped');
+        card.classList.add('is-touched');
+        turn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        sync();
+      }
+      turn.addEventListener('click', flip);
+      card.addEventListener('click', function (e) { if (!e.target.closest('a, button')) flip(); });
+
+      // With a mouse, the part of the card under the pointer rises toward the
+      // viewer (the far side tips away), and catches the light.
+      // Narrow: the one card leans (its CSS transition smooths it).
+      // Wide: the side under the pointer leans. The pointer is tested against
+      // each side's layout box, not the tilted card (a card that moves under
+      // the pointer would enter and leave in a loop), and the lean eases in
+      // and out frame by frame.
+      if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+        var scene = card.parentNode, vars = ['--rx', '--ry', '--mx', '--my', '--lift'];
+        var lean = [0, 1].map(function (i) { return { el: sides[i], x: 0.5, y: 0.5, on: 0, a: 0, cx: 0.5, cy: 0.5 }; });
+        var raf = 0;
+        function clear(el) { vars.forEach(function (v) { el.style.removeProperty(v); }); el.classList.remove('is-leaning'); }
+        function frame() {
+          raf = 0;
+          var busy = false;
+          lean.forEach(function (s) {
+            s.a += (s.on - s.a) * 0.14; s.cx += (s.x - s.cx) * 0.2; s.cy += (s.y - s.cy) * 0.2;
+            if (!s.on && s.a < 0.004) { s.a = 0; clear(s.el); return; }
+            busy = true;
+            s.el.style.setProperty('--ry', ((0.5 - s.cx) * 10 * s.a).toFixed(2) + 'deg');
+            s.el.style.setProperty('--rx', ((s.cy - 0.5) * 8 * s.a).toFixed(2) + 'deg');
+            s.el.style.setProperty('--lift', (14 * s.a).toFixed(1) + 'px');
+            s.el.style.setProperty('--mx', (s.cx * 100).toFixed(1) + '%');
+            s.el.style.setProperty('--my', (s.cy * 100).toFixed(1) + '%');
+          });
+          if (busy) raf = requestAnimationFrame(frame);
+        }
+        function leave() { lean.forEach(function (s) { s.on = 0; s.el.classList.remove('is-leaning'); }); clear(card); if (!raf) raf = requestAnimationFrame(frame); }
+        document.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          if (!wide.matches) {
+            var r = scene.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            if (x < 0 || x > 1 || y < 0 || y > 1) { clear(card); return; }
+            card.classList.add('is-touched');
+            card.style.setProperty('--ry', ((0.5 - x) * 9).toFixed(2) + 'deg');
+            card.style.setProperty('--rx', ((y - 0.5) * 7).toFixed(2) + 'deg');
+            return;
+          }
+          var c = card.getBoundingClientRect();
+          lean.forEach(function (s) {
+            var l = c.left + s.el.offsetLeft, t = c.top + s.el.offsetTop;
+            var x = (e.clientX - l) / s.el.offsetWidth, y = (e.clientY - t) / s.el.offsetHeight;
+            s.on = (x >= 0 && x <= 1 && y >= 0 && y <= 1) ? 1 : 0;
+            if (s.on) { s.x = x; s.y = y; }
+            s.el.classList.toggle('is-leaning', !!s.on);
+          });
+          if (!raf) raf = requestAnimationFrame(frame);
+        });
+        document.documentElement.addEventListener('pointerleave', leave);
+        wide.addEventListener('change', leave);
+      }
+
+      // Share: a sheet with a large, flat QR to scan from this screen, and the link.
+      var scan = document.getElementById('hello-scan'), url = {{ .Permalink }};
+      var send = document.getElementById('hello-send'), copy = document.getElementById('hello-copy');
+      function openScan() { if (!scan.open) scan.showModal(); }
+      document.getElementById('hello-share').addEventListener('click', openScan);
+      scan.addEventListener('click', function (e) { if (e.target === scan) scan.close(); });
+      scan.addEventListener('close', function () { if (location.hash === '#qr') history.replaceState(null, '', location.pathname); });
+      if (navigator.share) {
+        send.hidden = false;
+        send.addEventListener('click', function () { navigator.share({ title: 'Saurabh Kumar', text: 'Saurabh Kumar’s card', url: url }).catch(function () {}); });
+      } else { copy.className = 'btn btn-primary'; }
+      copy.addEventListener('click', function () {
+        if (!navigator.clipboard) return;
+        navigator.clipboard.writeText(url).then(function () {
+          copy.textContent = 'Copied';
+          setTimeout(function () { copy.textContent = 'Copy link'; }, 1800);
+        });
+      });
+      // /hello/#qr goes straight to the code.
+      if (location.hash === '#qr') openScan();
+      addEventListener('hashchange', function () { if (location.hash === '#qr') openScan(); });
+    })();
+  </script>
+  {{- partial "custom_body.html" . -}}
+</body>
+</html>

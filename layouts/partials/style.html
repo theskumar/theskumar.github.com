@@ -1099,4 +1099,184 @@
     .toc-float:hover .toc-rail, .toc-float:focus-within .toc-rail { opacity: 0; }
     .toc-float:hover .toc-panel, .toc-float:focus-within .toc-panel { opacity: 1; pointer-events: auto; }
   }
+
+  /* ---- Hello: the visiting card at /hello/ (layouts/_default/hello.html) ----
+     A page of its own: no header or footer, only the card between the hills
+     and the waves. Borrowed from ronacher.eu's postcard: the portrait as a
+     postage stamp, contact lines that read as sentences, wavy underlines,
+     and lines that write themselves in. */
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body.page-hello { padding: 0 var(--space-4); position: relative; }
+  .page-hello .fx-waves { position: fixed; }
+  .hello { flex: 1 0 auto; width: 100%; max-width: 30rem; margin: 0 auto; padding: 108px 0 var(--space-6); display: grid; align-content: center; gap: var(--space-4); }
+  .hello-scene { perspective: 1600px; }
+  .hello-card { display: grid; transform-style: preserve-3d; cursor: pointer; transform: rotate(-1.5deg) rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg))); transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hello-card.is-flipped { --flip: 180deg; }
+  .hello-side {
+      grid-area: 1 / 1; position: relative; display: grid; min-height: 16rem;
+      padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + var(--space-1));
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      box-shadow: 0 10px 34px light-dark(rgba(46,38,23,0.1), rgba(0,0,0,0.4));
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  /* Ember edge, like the spine of a printed card. */
+  .hello-side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--space-1); background: var(--accent); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+  /* A soft light that follows the mouse while a card leans. */
+  .hello-side::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), light-dark(rgba(255,255,255,0.7), rgba(255,244,224,0.07)), transparent 55%); }
+  .hello-side.is-leaning::after { opacity: 1; }
+  .hello-side .eyebrow { margin-bottom: var(--space-1); }
+  .hello-side p { margin: 0; }
+
+  .hello-front { grid-template-columns: 1fr auto; grid-template-rows: auto 1fr; column-gap: var(--space-3); row-gap: var(--space-5); }
+  .hello-name {
+      font-family: var(--font-serif); font-weight: 500; color: var(--heading);
+      font-size: var(--text-display); /* one-off: the card's name, display size */
+      line-height: var(--leading-display); letter-spacing: var(--tracking-display);
+      margin: 0 0 var(--space-1);
+  }
+  .hello-greet { font-family: var(--font-serif); font-style: italic; font-size: var(--text-lede); line-height: var(--leading-heading); color: var(--accent); }
+  .hello-role { font-size: var(--text-small); line-height: var(--leading-ui); color: var(--heading); }
+  .hello-role span { display: block; color: var(--muted); }
+
+  /* Postage stamp. --p is the perforation pitch: the paper is 10 by 12
+     pitches, so a hole sits on every corner and the edges come out even. Kept plain:
+     the portrait is small, so no printed-ink treatment or lettering.
+     The holes are cut with a mask (real gaps, so the shadow follows them). */
+  .hello-stamp { --w: clamp(4.6rem, 20vw, 5.8rem); --p: calc(var(--w) / 10); position: relative; width: var(--w); align-self: start; margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0 0; }
+  .hello-stamp .stamp { transform: rotate(4deg); filter: drop-shadow(0 1px 1px light-dark(rgba(46,38,23,0.28), rgba(0,0,0,0.5))) drop-shadow(0 3px 6px light-dark(rgba(46,38,23,0.12), rgba(0,0,0,0.35))); }
+  .stamp-paper {
+      height: calc(var(--p) * 12); box-sizing: border-box; padding: calc(var(--p) * 0.8);
+      background: #E9E1CF;
+      -webkit-mask: radial-gradient(circle, transparent calc(var(--p) * 0.27), #000 calc(var(--p) * 0.27 + 0.6px)) calc(var(--p) / -2) calc(var(--p) / -2) / var(--p) var(--p), linear-gradient(#000 0 0) center / calc(100% - var(--p)) calc(100% - var(--p)) no-repeat;
+      mask: radial-gradient(circle, transparent calc(var(--p) * 0.27), #000 calc(var(--p) * 0.27 + 0.6px)) calc(var(--p) / -2) calc(var(--p) / -2) / var(--p) var(--p), linear-gradient(#000 0 0) center / calc(100% - var(--p)) calc(100% - var(--p)) no-repeat;
+  }
+  .stamp-print { height: 100%; overflow: hidden; }
+  .stamp-print img { display: block; width: 100%; height: 100%; border-radius: 0; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.05); }
+  /* The postmark: struck over the stamp's lower-left corner, its wavy lines
+     running across the stamp. The filter roughens it like stamped ink. */
+  .postmark { position: absolute; width: 78%; left: -50%; bottom: -22%; overflow: visible; color: light-dark(#2B2622, #2B2622); opacity: 0.72; transform: rotate(-12deg); pointer-events: none; mix-blend-mode: multiply; }
+  /* Dark card, light stamp: "difference" with a mid grey reads on both. */
+  [data-theme="dark"] .postmark { color: #8A8272; mix-blend-mode: difference; opacity: 1; }
+  .postmark circle, .postmark .pm-waves { fill: none; stroke: currentColor; stroke-width: 1.8; }
+  .postmark text { fill: currentColor; font-family: var(--font-mono); font-size: 10.5px; /* one-off: SVG user units, scales with the stamp */ letter-spacing: 0.08em; }
+
+  /* Contact lines that read as sentences, on hairline rules. */
+  .hello-lines { grid-column: 1 / -1; align-self: end; list-style: none; margin: 0; padding: 0; font-size: var(--text-small); line-height: var(--leading-ui); color: var(--heading); }
+  .hello-lines li { padding: var(--space-1) 0; border-bottom: 1px solid var(--hairline); }
+  .hello-lines .lead { color: var(--muted); }
+  .hello-lines a, .hello-sign a {
+      color: inherit; text-decoration: underline wavy; text-decoration-color: var(--faint);
+      text-decoration-thickness: 1px; text-underline-offset: 4px;
+  }
+  .hello-lines a:hover, .hello-sign a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .hello-back { transform: rotateY(180deg); grid-template-rows: 1fr auto; align-items: start; gap: var(--space-4); }
+
+  /* The route: Gaya to Ghaziabad on one drawn line, dashed on to Dehradun.
+     Five equal columns; the line passes through each column's centre. */
+  .hello-route { grid-column: 1 / -1; position: relative; align-self: end; padding-bottom: var(--space-2); border-bottom: 1px solid var(--hairline); }
+  .hello-route > svg { position: absolute; inset: 0 0 auto; width: 100%; height: 24px; clip-path: inset(0 100% 0 0); }
+  .hello-route path { fill: none; stroke: var(--faint); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .hello-route .to-next { stroke-dasharray: 2 5; }
+  .hello-route ol { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; }
+  .hello-route li { display: grid; justify-items: center; opacity: 0; font-size: var(--text-tag); line-height: var(--leading-heading); }
+  .hello-route .dot, .hello-route .peaks { height: 24px; }
+  .hello-route .dot { width: 9px; background: radial-gradient(circle, var(--surface) 2.5px, var(--heading) 3px, var(--heading) 4.2px, transparent 4.7px); }
+  .hello-route .is-home .dot { width: 13px; background: radial-gradient(circle, var(--accent) 5.5px, transparent 6px); }
+  .hello-route .peaks { width: 22px; padding: 3px 0 7px; background: var(--surface); fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; box-sizing: border-box; }
+  .hello-route b { font-weight: 500; color: var(--heading); }
+  .hello-route i { font-style: normal; color: var(--muted); }
+  .hello-route .is-home b { color: var(--accent); }
+  .is-flipped .hello-route > svg { clip-path: inset(0); transition: clip-path 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.3s; }
+  .is-flipped .hello-route li { opacity: 1; transition: opacity 0.35s ease calc(0.35s + var(--n) * 0.22s); }
+  .hello-story p { font-size: var(--text-small); line-height: var(--leading-ui); color: var(--heading); }
+  /* Label and line, in the front's voice: muted lead-in, ink for the fact. */
+  .hello-facts { display: grid; gap: var(--space-2); margin: 0; font-size: var(--text-small); line-height: var(--leading-ui); }
+  .hello-facts div { display: grid; grid-template-columns: 3.2rem 1fr; }
+  .hello-facts dt { color: var(--muted); }
+  .hello-facts dd { margin: 0; color: var(--heading); }
+  .hello-story .hello-greet { font-size: var(--text-lede); line-height: var(--leading-heading); color: var(--accent); margin-bottom: var(--space-2); }
+  .hello-story p + p { margin-top: var(--space-2); }
+  .hello-story strong { color: var(--heading); font-weight: 500; }
+  .hello-scan { width: min(22rem, calc(100vw - 2 * var(--space-4))); box-sizing: border-box; padding: var(--space-5); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--surface); color: var(--text); text-align: center; box-shadow: 0 10px 34px light-dark(rgba(46,38,23,0.1), rgba(0,0,0,0.4)); }
+  .hello-scan::backdrop { background: light-dark(rgba(29,24,16,0.45), rgba(0,0,0,0.65)); }
+  .hello-scan[open] { animation: hello-write 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .hello-scan p { margin: 0; }
+  .hello-scan-title:focus { outline: none; }
+  .hello-scan-title { font-family: var(--font-serif); font-size: var(--text-title); line-height: var(--leading-heading); color: var(--heading); }
+  /* Always ink on white, with the quiet zone a scanner needs (it is in the viewBox). */
+  .hello-scan svg[role="img"] { display: block; width: 100%; height: auto; margin: var(--space-4) 0 var(--space-3); background: #FFFFFF; color: #1D1810; border-radius: var(--radius); }
+  .hello-scan-url { font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono); color: var(--muted); }
+  .hello-scan svg[role="img"] path { stroke-width: 1; }
+  .hello-scan-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); margin-top: var(--space-4); }
+  .hello-scan .btn { min-height: var(--tap); justify-content: center; padding-left: calc(1.35em + var(--tracking-caps)); cursor: pointer; }
+  .hello-scan .btn-ghost { background: none; }
+  .hello-scan { position: fixed; overflow: visible; }
+  .hello-scan form { position: absolute; top: 0; right: 0; margin: 0; }
+  .hello-scan-close { display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+  .hello-scan-close:hover { color: var(--accent); }
+  .hello-scan-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .hello-scan-close svg { width: var(--space-4); height: var(--space-4); margin: 0; background: none; color: inherit; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+  .hello-turn {
+      justify-self: center; display: inline-flex; align-items: center; gap: var(--space-2);
+      min-height: var(--tap); padding: 0 var(--space-3); background: none; border: 0; cursor: pointer;
+      font-family: var(--font-serif); font-style: italic; font-size: var(--text-body); color: var(--muted);
+  }
+  .hello-turn:hover { color: var(--accent); }
+  .hello-turn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hello-turn svg { transform: translateY(1px); width: 22px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+  .hello-turn .to-front, .hello-turn[aria-pressed="true"] .to-back { display: none; }
+  .hello-turn[aria-pressed="true"] .to-front { display: inline; }
+  /* A compact pair, centred: the card is the page, the button only serves it. */
+  .hello-actions { display: flex; justify-content: center; gap: var(--space-2); }
+  /* Letter-spacing leaves a gap after the last letter; the same space in front centres the label. */
+  .hello-cta { justify-content: center; min-height: var(--tap); padding-left: calc(1.35em + var(--tracking-caps)); }
+  .hello-share { min-width: var(--tap); min-height: var(--tap); justify-content: center; padding: 0; cursor: pointer; background: none; }
+  /* The arrow is the heavy part of this icon and sits high: nudge it to the optical centre. */
+  .hello-share svg { transform: translateY(-1px); width: var(--space-4); height: var(--space-4); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hello-cta svg { width: var(--space-4); height: var(--space-4); flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .hello-sign { display: flex; justify-content: center; gap: var(--space-2); padding: var(--space-4) 0 120px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono); color: var(--muted); }
+  .hello-sign a { color: var(--muted); }
+
+  /* Entrance: the card settles onto the table, then its lines write in. */
+  @keyframes hello-settle { from { opacity: 0; transform: translateY(18px) rotate(-5deg); } }
+  @keyframes hello-write { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } }
+  .hello-scene { animation: hello-settle 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  /* One small peek says the card turns; it stops once the card is touched. */
+  @keyframes hello-peek { 45% { transform: rotate(-1.5deg) rotateY(-18deg); } }
+  .hello-card { animation: hello-peek 1s cubic-bezier(0.6, 0, 0.3, 1) 1.9s 1; }
+  .hello-card.is-touched { animation: none; }
+  .write { animation: hello-write 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.25s + var(--i, 0) * 0.09s); }
+
+  /* Narrow phones: tighter padding keeps the email on one line. */
+  @media (max-width: 400px) {
+      .hello { padding-top: 96px; }
+      .hello-side { padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + var(--space-1)); }
+      /* The stamp sits on the corner, half off the card, so the name keeps the full width. */
+      .hello-front { grid-template-columns: 1fr; }
+      .hello-stamp { --w: 4.2rem; position: absolute; top: calc(-1 * var(--space-4)); right: var(--space-3); margin: 0; }
+      .hello-greet, .hello-name { padding-right: 4.6rem; }
+      .postmark { width: 64%; left: -24%; bottom: -18%; }
+  }
+  /* Wide screens: both sides lie on the table, side by side. Nothing turns. */
+  @keyframes hello-draw { from { clip-path: inset(0 100% 0 0); } }
+  @keyframes hello-fade { from { opacity: 0; } }
+  @media (min-width: 1080px) {
+      body.page-hello { max-width: none; }
+      .hello { max-width: 63rem; }
+      .hello-card, .hello-card.is-flipped { grid-template-columns: 1fr 1fr; gap: var(--space-6); transform: none; animation: none; cursor: default; position: relative; /* the lean script measures each side from here */ }
+      .hello-side { grid-area: auto; }
+      /* Each side leans toward the mouse and lifts a little. The script eases
+         --rx, --ry and --lift frame by frame, so the transform has no transition. */
+      .hello-side { transition: box-shadow 0.4s ease; }
+      .hello-side.is-leaning { box-shadow: 0 18px 44px light-dark(rgba(46,38,23,0.16), rgba(0,0,0,0.5)); z-index: 1; }
+      .hello-front { transform: perspective(1100px) rotate(-1.5deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--lift, 0px)); }
+      .hello-back { transform: perspective(1100px) translateY(var(--space-3)) rotate(1.2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--lift, 0px)); }
+      .hello-turn { display: none; }
+      .hello-actions { margin-top: var(--space-5); }
+      .hello-route > svg { clip-path: inset(0); animation: hello-draw 1.1s cubic-bezier(0.6, 0, 0.3, 1) 1.1s both; }
+      .hello-route li { opacity: 1; animation: hello-fade 0.35s ease calc(1.15s + var(--n) * 0.22s) both; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hello-route > svg, .hello-route li { animation: none; } .hello-card { transition: none; animation: none; } .hello-scene, .write { animation: none; } .is-flipped .hello-route > svg, .is-flipped .hello-route li { transition: none; } }
 </style>
