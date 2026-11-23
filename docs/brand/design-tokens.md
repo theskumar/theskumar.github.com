@@ -12,17 +12,18 @@ Brand concept, logo, motion and voice are in [`BRAND.md`](BRAND.md).
 4. **Ember is a signal, not paint.** `--accent` marks the active nav item, eyebrows, hover states and the sun in the mark. If more than about 5% of a screen is ember, there is too much. Links stay ink with an underline.
 5. **No literal sizes in components.** Use a `--text-*` token for font size, a `--space-*` step for new spacing in `rem` or `px`, and a `--radius*` token for corners. A genuine one-off font size (the wordmark, the panel number) carries a `/* one-off: reason */` comment on the same line; the check allows it. Relative sizes (`em`, `inherit`) are fine inside a token-sized parent.
 6. **Text colors pass WCAG AA.** `--muted` is the lightest color for text. `--faint` is for lines, ticks and drawings only.
-7. **Every control is easy to hit.** A link or button that stands on its own has a hit area of at least `--tap` (44 px), drawn as an invisible `::after` box in the "Tap targets" block of `style.html`, so nothing visible moves. Dense rows (the tags under a TIL note, the About social row) use `--tap-dense`, the WCAG AA minimum. Links inside sentences are exempt (WCAG 2.5.8). Add a new standalone control to that block's selector list.
+7. **Wide screens scale, not stretch.** `--text-root` grows the root font size on screens wider than 1280 px. Every `rem` (type, spacing, `--width`, `--measure`) grows with it, so the page keeps its proportions. Size new layout widths in `rem`, not `px`, so they scale too; keep `px` for hairlines, hit areas and drawings tied to fixed art.
+8. **Every control is easy to hit.** A link or button that stands on its own has a hit area of at least `--tap` (44 px), drawn as an invisible `::after` box in the "Tap targets" block of `style.html`, so nothing visible moves. Dense rows (the tags under a TIL note, the About social row) use `--tap-dense`, the WCAG AA minimum. Links inside sentences are exempt (WCAG 2.5.8). Add a new standalone control to that block's selector list.
 
 ## Layout
 
 | Token | Value | Use |
 |---|---|---|
-| `--width` | `880px` | Page chrome: header, nav rule, footer |
-| `--measure` | `720px` | Reading column |
+| `--width` | `55rem` | Page chrome: header, nav rule, footer (880 px at the base size) |
+| `--measure` | `45rem` | Reading column (720 px at the base size, about 70 characters) |
 | `--margin-col` | `7.5rem` | Mono date column beside TIL notes |
 | `--margin-gap` | `2.2rem` | Gap between that column and the text |
-| `--tap` | `44px` | Smallest hit area for a control on its own (rule 7) |
+| `--tap` | `44px` | Smallest hit area for a control on its own (rule 8) |
 | `--tap-dense` | `24px` | Hit area in dense rows, where `--tap` would overlap a neighbour |
 | `--radius-sm` | `2px` | Corners on buttons, chips and highlighted text |
 | `--radius` | `3px` | Corners on code, tags, panels and images |
@@ -49,6 +50,7 @@ New margin, padding and gap in `rem` or `px` use a step. Spacing set in `em` sta
 | `--font-serif` | `'Newsreader', 'Lyon Text', Georgia, 'Times New Roman', serif` | Display only |
 | `--font-sans` | `'Geist', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif` | Reading text and UI |
 | `--font-mono` | `'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, monospace` | Labels and code |
+| `--text-root` | `clamp(1rem, 0.75rem + 0.3125vw, 1.25rem)` | Root font size on `html`: 16 px up to 1280 px wide, 18 px at 1920 px, 20 px from 2560 px. Every `rem` scales with it |
 | `--text-display` | `clamp(1.9rem, 4.5vw, 2.55rem)` | Page, post and hero titles |
 | `--text-h2` | `1.45rem` | Section headings in prose |
 | `--text-h3` | `1.2rem` | Sub-headings, panel headings |

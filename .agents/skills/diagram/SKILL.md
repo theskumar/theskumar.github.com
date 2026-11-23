@@ -41,7 +41,7 @@ Patterns are in `patterns/` beside this file: tested drawings to copy and adapt.
 
 ## Grammar
 
-- **Canvas** `viewBox="0 0 480 H"`, H as tall as the content (usually 160 to 360). It renders at most 480 px wide and about 340 px on a phone, so draw for 340: few parts, nothing dense. Keep 8 units clear at every edge. Snap coordinates to 4. Use absolute coordinates; `transform` is not available.
+- **Canvas** `viewBox="0 0 480 H"`, H as tall as the content (usually 160 to 360). It renders at most 480 px wide (30rem: up to 600 px on wide screens, scaled whole) and about 340 px on a phone, so draw for 340: few parts, nothing dense. Keep 8 units clear at every edge. Snap coordinates to 4. Use absolute coordinates; `transform` is not available.
 - **Classes** carry all color and weight. A shape has a class and geometry, nothing else.
 
   | Class | Draws | Use |

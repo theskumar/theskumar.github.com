@@ -13,8 +13,8 @@
          disagree. Components use these, not literal sizes. */
 
       /* Layout */
-      --width: 880px;          /* page chrome: header, nav rule, footer */
-      --measure: 720px;        /* reading column */
+      --width: 55rem;           /* page chrome: header, nav rule, footer */
+      --measure: 45rem;        /* reading column */
       --margin-col: 7.5rem;    /* mono date column beside notes */
       --margin-gap: 2.2rem;    /* gap between that column and the text */
       --tap: 44px;             /* smallest hit area for a control on its own */
@@ -35,6 +35,10 @@
       --font-sans: 'Geist', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       --font-mono: 'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
 
+      /* Fluid root: 16px up to 1280px wide, 18px at 1920px, 20px from 2560px.
+         Every rem (type, spacing, --width, --measure) scales with it, so wide
+         screens get larger text and a wider column in the same proportions. */
+      --text-root: clamp(1rem, 0.75rem + 0.3125vw, 1.25rem);
       --text-display: clamp(1.9rem, 4.5vw, 2.55rem); /* page and post titles */
       --text-h2: 1.45rem;      /* section headings in prose */
       --text-h3: 1.2rem;       /* sub-headings, panel headings */
@@ -96,7 +100,10 @@
   *, *::before, *::after { box-sizing: border-box; }
 
   /* Background on html so gutters and iOS overscroll match the theme. */
-  html { scroll-behavior: smooth; background-color: var(--bg); }
+  html {
+      scroll-behavior: smooth; background-color: var(--bg);
+      font-size: var(--text-root);
+  }
 
   /* Smooth cross-document navigation (progressive enhancement). */
   @view-transition { navigation: auto; }
@@ -368,18 +375,20 @@
   .hero-portrait {
       /* --s scales the photo, its margins and the wrap polygon together. */
       --s: 1;
+      /* --u is one design pixel: 1/16 rem, so the portrait grows with --text-root. */
+      --u: calc(var(--s) * 0.0625rem);
       float: right;
-      width: calc(280px * var(--s));
+      width: calc(280 * var(--u));
       /* Tall bottom margin holds the diagonal tail of the shape:
          lines below the photo step out along a slant, not all at once. */
-      margin: var(--space-1) 0 calc(190px * var(--s)) calc(18px * var(--s));
-      shape-outside: polygon(calc(312px * var(--s)) calc(171px * var(--s)), calc(309px * var(--s)) calc(196px * var(--s)), calc(300px * var(--s)) calc(220px * var(--s)), calc(298px * var(--s)) calc(224px * var(--s)), calc(279px * var(--s)) calc(264px * var(--s)), calc(266px * var(--s)) calc(283px * var(--s)), calc(238px * var(--s)) calc(297px * var(--s)), calc(298px * var(--s)) calc(300px * var(--s)), calc(298px * var(--s)) calc(520px * var(--s)), calc(150px * var(--s)) calc(520px * var(--s)), calc(70px * var(--s)) calc(320px * var(--s)), calc(70px * var(--s)) calc(313px * var(--s)), calc(78px * var(--s)) calc(297px * var(--s)), calc(40px * var(--s)) calc(293px * var(--s)), calc(27px * var(--s)) calc(275px * var(--s)), calc(18px * var(--s)) calc(250px * var(--s)), calc(13px * var(--s)) calc(222px * var(--s)), calc(11px * var(--s)) calc(196px * var(--s)), calc(13px * var(--s)) calc(167px * var(--s)), calc(11px * var(--s)) calc(129px * var(--s)), calc(12px * var(--s)) calc(117px * var(--s)), calc(23px * var(--s)) calc(85px * var(--s)), calc(33px * var(--s)) calc(58px * var(--s)), calc(43px * var(--s)) calc(40px * var(--s)), calc(46px * var(--s)) calc(36px * var(--s)), calc(70px * var(--s)) calc(16px * var(--s)), calc(88px * var(--s)) calc(7px * var(--s)), calc(114px * var(--s)) calc(-2px * var(--s)), calc(137px * var(--s)) calc(-6px * var(--s)), calc(158px * var(--s)) calc(-7px * var(--s)), calc(183px * var(--s)) calc(-4px * var(--s)), calc(206px * var(--s)) calc(5px * var(--s)), calc(227px * var(--s)) calc(16px * var(--s)), calc(246px * var(--s)) calc(28px * var(--s)), calc(263px * var(--s)) calc(45px * var(--s)), calc(287px * var(--s)) calc(80px * var(--s)), calc(302px * var(--s)) calc(100px * var(--s)), calc(308px * var(--s)) calc(124px * var(--s)), calc(309px * var(--s)) calc(128px * var(--s)));
+      margin: var(--space-1) 0 calc(190 * var(--u)) calc(18 * var(--u));
+      shape-outside: polygon(calc(312 * var(--u)) calc(171 * var(--u)), calc(309 * var(--u)) calc(196 * var(--u)), calc(300 * var(--u)) calc(220 * var(--u)), calc(298 * var(--u)) calc(224 * var(--u)), calc(279 * var(--u)) calc(264 * var(--u)), calc(266 * var(--u)) calc(283 * var(--u)), calc(238 * var(--u)) calc(297 * var(--u)), calc(298 * var(--u)) calc(300 * var(--u)), calc(298 * var(--u)) calc(520 * var(--u)), calc(150 * var(--u)) calc(520 * var(--u)), calc(70 * var(--u)) calc(320 * var(--u)), calc(70 * var(--u)) calc(313 * var(--u)), calc(78 * var(--u)) calc(297 * var(--u)), calc(40 * var(--u)) calc(293 * var(--u)), calc(27 * var(--u)) calc(275 * var(--u)), calc(18 * var(--u)) calc(250 * var(--u)), calc(13 * var(--u)) calc(222 * var(--u)), calc(11 * var(--u)) calc(196 * var(--u)), calc(13 * var(--u)) calc(167 * var(--u)), calc(11 * var(--u)) calc(129 * var(--u)), calc(12 * var(--u)) calc(117 * var(--u)), calc(23 * var(--u)) calc(85 * var(--u)), calc(33 * var(--u)) calc(58 * var(--u)), calc(43 * var(--u)) calc(40 * var(--u)), calc(46 * var(--u)) calc(36 * var(--u)), calc(70 * var(--u)) calc(16 * var(--u)), calc(88 * var(--u)) calc(7 * var(--u)), calc(114 * var(--u)) calc(-2 * var(--u)), calc(137 * var(--u)) calc(-6 * var(--u)), calc(158 * var(--u)) calc(-7 * var(--u)), calc(183 * var(--u)) calc(-4 * var(--u)), calc(206 * var(--u)) calc(5 * var(--u)), calc(227 * var(--u)) calc(16 * var(--u)), calc(246 * var(--u)) calc(28 * var(--u)), calc(263 * var(--u)) calc(45 * var(--u)), calc(287 * var(--u)) calc(80 * var(--u)), calc(302 * var(--u)) calc(100 * var(--u)), calc(308 * var(--u)) calc(124 * var(--u)), calc(309 * var(--u)) calc(128 * var(--u)));
       shape-margin: 10px;
   }
   /* Wide screens: hang the portrait into the empty right gutter so it lines up
      nearer the crosshair, without widening the text column. */
   @media (min-width: 960px) {
-      .hero-portrait { margin-right: -110px; }
+      .hero-portrait { margin-right: -6.875rem; }
   }
   /* Tablet: smaller photo so the wrapped text keeps a readable line length. */
   @media (min-width: 721px) and (max-width: 959px) {
@@ -513,7 +522,7 @@
 
   /* ---- Writing index ---- */
   .index { margin: 1.2rem 0 var(--space-7); }
-  .index-year { display: grid; grid-template-columns: 86px 1fr; gap: 0 1.6rem; padding-top: var(--space-5); }
+  .index-year { display: grid; grid-template-columns: 5.375rem 1fr; gap: 0 1.6rem; padding-top: var(--space-5); }
   .index-year + .index-year { margin-top: var(--space-5); }
   .index-year .year {
       font-family: var(--font-mono);
@@ -671,9 +680,10 @@
      inlined so these classes reach it and it follows the theme. The SVG
      carries no colors of its own. .agents/skills/diagram/SKILL.md has the
      vocabulary; scripts/diagrams.py checks it. Max width = the viewBox
-     width (480), so a diagram never scales up and labels stay label-sized. */
+     width (480) at the base root size, as 30rem, so a diagram grows only
+     with the fluid root and labels keep their size against the text. */
   .diagram { margin: var(--space-6) 0; }
-  .diagram-art { max-width: 480px; margin: 0 auto; }
+  .diagram-art { max-width: 30rem; margin: 0 auto; }
   .diagram-art svg { display: block; width: 100%; height: auto; overflow: visible; }
   .diagram-art svg * { fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .diagram-art .line   { stroke: var(--heading); stroke-width: 1.5; }
@@ -685,11 +695,11 @@
   .diagram-art .dash   { stroke-dasharray: 5 4; }
   .diagram-art .label, .diagram-art .label-signal {
       stroke: none; fill: var(--text);
-      font-family: var(--font-mono); font-size: var(--text-small);
+      font-family: var(--font-mono); font-size: 14.72px; /* one-off: SVG user units, --text-small at the base root; the SVG scales with --text-root */
   }
   .diagram-art .label-signal { fill: var(--accent); }
   .diagram figcaption {
-      max-width: 480px; margin: var(--space-3) auto 0;
+      max-width: 30rem; margin: var(--space-3) auto 0;
       font-size: var(--text-small); color: var(--muted); line-height: var(--leading-ui);
   }
   .diagram figcaption > :first-child { margin-top: 0; }
@@ -1082,7 +1092,7 @@
     .toc-rail .toc-nav a.active { background: var(--accent); width: 26px; height: 2px; }
     .toc-panel {
         position: absolute; top: 50%; right: 0; transform: translateY(-50%);
-        width: 270px; max-height: 80vh; overflow-y: auto; padding: 10px var(--space-2);
+        width: 17rem; max-height: 80vh; overflow-y: auto; padding: 10px var(--space-2);
         background: var(--surface); border: 1px solid var(--border);
         border-radius: var(--radius-lg); box-shadow: 0 10px 34px light-dark(rgba(46,38,23,0.1), rgba(0,0,0,0.4));
         opacity: 0; pointer-events: none;
