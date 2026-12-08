@@ -6,4 +6,4 @@ layout = "writing"
 aliases = ["/articles/", "/blog/"]
 +++
 
-I write about AI agents and the research behind them, backend systems, and the tools I lean on. Shorter notes live in [TIL](/til/); more [about me](/about/).
+I write about AI agents, backend systems, and the tools I use. Shorter notes live in [TIL](/til/); more [about me](/about/).
