@@ -4,7 +4,7 @@
 <rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 <channel>
   <title>Notes — Saurabh Kumar</title>
-  <description>A collection of useful things I've learned.</description>
+  <description>Short notes on AI agents, backend systems and the tools I use: links with my take, tools, ideas and observations.</description>
   <link>{{ "/til/" | absURL }}</link>
 {{- range first 5 (sort (site.GetPage "/til/weekly").RegularPages "Params.week" "desc") }}
   {{- $html := "" }}
