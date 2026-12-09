@@ -14,7 +14,7 @@ enableRobotsTXT = true
 # Keep tag names as written ("macos", not "Macos") in page titles.
 capitalizeListTitles = false
 
-# One taxonomy, shared by Writing posts and TIL notes.
+# One taxonomy, shared by Writing posts and notes (content/til/).
 [taxonomies]
 tag = "tags"
 # Ordered threads of notes and posts; content/series/<slug>/_index.md holds the title.
@@ -70,7 +70,7 @@ url = "/projects/"
 weight = 2
 
 [[menus.main]]
-name = "TIL"
+name = "Notes"
 url = "/til/"
 weight = 3
 

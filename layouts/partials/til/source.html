@@ -1,0 +1,24 @@
+{{- /* A link note's source, from front matter [source], or false for a
+       plain note. Returns a dict:
+         url, domain, author, raw (the [source] table, for Markdown)
+         title    the heading: [source] title, else "<author> on <site>"
+                  (partials/til/site-name.html)
+         named    true when the heading is that fallback, so it already
+                  names the author and the source line leaves them out
+         context  the one-line context, rendered (HTML), or ""
+         from     the source page (/til/from/<domain>/), or false
+         count    notes from this domain
+       Context: the note. */ -}}
+{{- $out := false -}}
+{{- with .Params.source -}}
+  {{- $domain := partial "til/domain.html" .url -}}
+  {{- $context := "" -}}
+  {{- with .context }}{{ $context = $.RenderString . }}{{ end -}}
+  {{- $from := site.GetPage (printf "/til/from/%s" $domain) | default false -}}
+  {{- $count := 0 -}}
+  {{- with $from }}{{ $count = len .Params.notes }}{{ end -}}
+  {{- $title := .title | default (printf "%s on %s" .author (partial "til/site-name.html" $domain)) -}}
+  {{- $out = dict "url" .url "domain" $domain "author" .author "raw" .
+      "title" $title "named" (not .title) "context" $context "from" $from "count" $count -}}
+{{- end -}}
+{{- return $out -}}

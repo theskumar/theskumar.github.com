@@ -651,7 +651,7 @@
   blockquote > :first-child { margin-top: 0; }
   blockquote > :last-child { margin-bottom: 0; }
 
-  /* A quote (partials/quote.html): TIL quote notes and the quote shortcode.
+  /* A quote (partials/quote.html): the quote shortcode in posts.
      Someone's actual words, so upright body text, not the italic aside
      above. One ember opening mark hangs in the margin; the attribution
      line closes it. Phones move the mark inside so it stays on screen. */
@@ -923,14 +923,14 @@
   :is(nav.site-nav a, a.title, .theme-toggle, .eyebrow a, .post-meta a, .page-md a, .page-md-copy,
       footer.site-footer a, .panel h2 a, .pager-nav a, .btn,
       .note-title a, .post-body details > summary, .diagram-replay),
-  :is(.note-tags .tag, .note-discuss a, .social-row a, a.note-date, .quote figcaption a) { position: relative; }
+  :is(.note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a) { position: relative; }
   :is(nav.site-nav a, a.title, .theme-toggle, .eyebrow a, .post-meta a, .page-md a, .page-md-copy,
       footer.site-footer a, .panel h2 a, .pager-nav a, .btn,
       .note-title a, .post-body details > summary, .diagram-replay)::after {
       content: ""; position: absolute; left: 50%; top: 50%;
       width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%);
   }
-  :is(.note-tags .tag, .note-discuss a, .social-row a, a.note-date, .quote figcaption a)::after {
+  :is(.note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a)::after {
       content: ""; position: absolute; left: 50%; top: 50%;
       width: max(100%, var(--tap-dense)); height: max(100%, var(--tap-dense)); transform: translate(-50%, -50%);
   }
@@ -975,12 +975,16 @@
   .list-section + .list-section .list-label { margin-top: 2rem; }
 
   .notes-list { list-style: none; margin: 0; padding: 0; }
-  /* A note in a list (partials/til/note.html). Narrow screens stack date,
-     title, body, Discuss link, tags. Wide screens move date and tags to a
-     left margin, so the body keeps a reading-width line. */
+  /* A note in a list (partials/til/note.html), in three zones:
+       margin  the date (phones: above the title)
+       middle  title, a link note's source line, body
+       foot    tags, then "Discuss ↗"
+     Wide screens put the date in a left margin, so the body keeps a
+     reading-width line. Tags sit in the foot, not the margin, so every
+     note's margin holds the same one thing. */
   .notes-list > .note {
       display: grid; grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "date" "title" "body" "discuss" "tags";
+      grid-template-areas: "date" "title" "body" "foot";
       padding: var(--space-6) 0; border-bottom: 1px solid var(--hairline);
   }
   .notes-list > .note:first-child { padding-top: var(--space-2); }
@@ -994,33 +998,78 @@
       text-transform: uppercase; letter-spacing: var(--tracking-meta);
   }
   .note-body { grid-area: body; min-width: 0; }
-  /* A quote note has no title row; its date links to the note's page. */
+  /* A link note's title links out to its source, so its date links to the note's page. */
   a.note-date { text-decoration: none; justify-self: start; }
   a.note-date:hover { color: var(--accent); }
+  .note-body > :first-child { margin-top: 0; }
   .note-body > :last-child { margin-bottom: 0; }
-  .note > .note-tags { grid-area: tags; margin-top: var(--space-4); }
+  /* A link note ([source] in front matter; partials/til/source-*.html):
+     the title is the source's, with an arrow for "leaves the site"; under
+     it, the author, context and domain. The domain shows only here; with
+     2+ notes from the site it links to them and carries the count as a
+     chip. The words it quotes are someone's actual words, so its
+     blockquotes are upright body text, not the italic aside. */
+  .note-head { grid-area: title; margin-bottom: var(--space-4); }
+  .note-head .note-title { margin-bottom: var(--space-1); }
+  .source-arrow, .discuss-arrow {
+      width: 0.75em; height: 0.75em; margin-left: 0.2em; vertical-align: baseline;
+      fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .discuss-arrow { width: 0.85em; height: 0.85em; stroke: currentColor; }
+  a.source-link:hover .source-arrow { stroke: var(--accent); }
+  .post-header h1 a.source-link { color: var(--heading); text-decoration: none; }
+  .post-header h1 .source-arrow { width: 0.5em; height: 0.5em; stroke-width: 1.3; }
+  .post-header h1 a.source-link:hover { color: var(--accent); }
+  .note-source { margin: 0; font-size: var(--text-small); line-height: var(--leading-ui); color: var(--muted); }
+  .post-header .note-source { margin: 0 0 var(--space-4); }
+  .note-source cite { font-style: normal; font-weight: 600; color: var(--heading); }
+  .note-domain { font-family: var(--font-mono); font-size: var(--text-meta); letter-spacing: var(--tracking-mono); white-space: nowrap; }
+  .note-source > * + .note-domain::before { content: "·" / ""; display: inline-block; margin: 0 0.5em; font-family: var(--font-sans); color: var(--muted); }
+  a.note-domain { color: var(--muted); text-decoration: underline dotted var(--border-strong); text-underline-offset: 3px; }
+  a.note-domain:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .domain-count {
+      display: inline-block; margin-left: var(--space-1); padding: 0 var(--space-1); border-radius: var(--radius-sm);
+      background: var(--tag-bg); color: var(--tag-text); font-size: var(--text-tag); line-height: var(--leading-ui);
+  }
+  a.note-domain:hover .domain-count { background: var(--border-strong); color: var(--heading); }
+  .is-link .note-body blockquote { font-style: normal; color: var(--text); }
   @media (min-width: 760px) {
       .notes-list > .note {
           grid-template-columns: var(--margin-col) minmax(0, var(--measure));
-          grid-template-areas: "date title" "tags body" "tags discuss";
-          grid-template-rows: auto auto 1fr;
+          grid-template-areas: "date title" ". body" ". foot";
           column-gap: var(--margin-gap);
       }
-      /* The quote starts on the date's line. */
-      .notes-list > .note.is-quote { grid-template-areas: "date body" "tags body" "tags discuss"; }
-      .note-date, .note-title { align-self: baseline; }
+      .note-date, .note-title, .note-head { align-self: baseline; }
       .note-date { margin: 0; }
-      .note > .note-tags {
-          margin-top: 0.35rem; flex-direction: column; align-items: flex-start; align-self: start; gap: 6px;
-      }
   }
-  /* Link to the note's Mastodon thread, under the body. */
-  .note-discuss {
-      grid-area: discuss; align-self: start; margin: var(--space-4) 0 0;
-      font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono);
+  /* Foot row under the body: tags, then "Discuss ↗" (the Mastodon thread). */
+  .note-foot {
+      grid-area: foot; margin-top: var(--space-5);
+      display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4);
   }
-  .note-discuss a { color: var(--muted); text-decoration: none; }
-  .note-discuss a:hover { color: var(--accent); }
+  .note-foot .note-tags { margin: 0; }
+  .note-links {
+      margin: 0; display: flex; flex-wrap: wrap; gap: 0 0.7em;
+      font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono); color: var(--muted);
+  }
+  .note-links a { color: var(--muted); text-decoration: none; }
+  .note-links a:hover { color: var(--accent); }
+  /* "More from this source" after a link note (partials/til/more-from.html). */
+  .more-from { margin-top: var(--space-7); }
+  .more-from ul { list-style: none; margin: 0; padding: 0; }
+  .more-from li a {
+      display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+      padding: var(--space-3) 0; border-bottom: 1px solid var(--hairline); text-decoration: none;
+  }
+  .more-from-title { color: var(--heading); }
+  .more-from li a:hover .more-from-title { color: var(--accent); }
+  .more-from time {
+      flex: none; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-meta);
+      text-transform: uppercase; color: var(--muted);
+  }
+  .more-from-all { margin: var(--space-3) 0 0; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono); }
+  .more-from-all a { color: var(--muted); text-decoration: none; }
+  .more-from-all a:hover { color: var(--accent); }
   /* Newer/older links (partials/pager.html): newer left, older right. */
   .pager-nav {
       display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-7); padding-top: var(--space-5);
@@ -1034,6 +1083,7 @@
   /* Note page: post header, TIL body. */
   .eyebrow a { color: inherit; text-decoration: none; }
   .eyebrow a:hover { color: var(--heading); }
+  .til-note .post-meta { flex-wrap: wrap; row-gap: var(--space-1); }
   .til-note .post-meta a { color: inherit; text-decoration: none; }
   .til-note .post-meta a:hover { color: var(--accent); }
 

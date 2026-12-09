@@ -1,8 +1,11 @@
-{{/* Header of a Writing post or a TIL note: eyebrow, title, lede, meta row.
-     Context: dict "page" "eyebrow" (HTML) "meta" (slice of HTML items). */}}
+{{/* Header of a Writing post or a note: eyebrow, title, lede, meta row.
+     Context: dict "page" "eyebrow" (HTML) "meta" (slice of HTML items)
+     "title" (HTML, optional: replaces the page title, e.g. a link note's
+     source link) "sub" (HTML, optional: a line under the title). */}}
 <header class="post-header reveal">
   <div class="eyebrow">{{ .eyebrow }}</div>
-  <h1>{{ .page.Title }}</h1>
+  <h1>{{ .title | default .page.Title }}</h1>
+  {{ with .sub }}{{ . }}{{ end }}
   {{ with .page.Description }}<p class="post-lede">{{ . }}</p>{{ end }}
   <div class="post-meta">
     <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "Jan 2, 2006" }}</time>

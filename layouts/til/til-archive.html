@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{/* Every TIL note by year: date and title, like the Writing index. */}}
+{{/* Every note by year: date and title, like the Writing index. */}}
 {{ $notes := partial "til/notes.html" . }}
 {{ partial "til/head.html" (dict "active" "Archive" "title" .Title "lede" (printf "All %d notes, newest first." (len $notes))) }}
 <div class="index">

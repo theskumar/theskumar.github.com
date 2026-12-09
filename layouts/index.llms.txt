@@ -6,7 +6,7 @@
 
 > {{ site.Params.description }}
 
-Saurabh Kumar is a Principal Engineer at Fueled. The site has long posts (Writing) and short dated notes (TIL notes). Every page below has a Markdown copy: add `index.md` to its URL.
+Saurabh Kumar is a Principal Engineer at Fueled. The site has long posts (Writing) and short dated notes (Notes). Every page below has a Markdown copy: add `index.md` to its URL.
 
 ## About
 
@@ -18,8 +18,8 @@ Saurabh Kumar is a Principal Engineer at Fueled. The site has long posts (Writin
 {{ range where site.RegularPages "Section" "blog" -}}
 - [{{ .Title }}]({{ template "md" . }}){{ with .Description }}: {{ . }}{{ end }}
 {{ end }}
-## TIL notes
+## Notes
 
-{{ range where (where site.RegularPages "Section" "til") "Params.week" "eq" nil -}}
+{{ range partial "til/notes.html" . -}}
 - [{{ .Title }}]({{ template "md" . }}): {{ .Date.Format "Jan 2, 2006" }}
 {{ end -}}

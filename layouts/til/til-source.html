@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{/* Every note from one domain, /til/from/<domain>/ (Jim Nielsen's
+     "N notes from wired.com"). Pages come from content/til/from/_content.gotmpl. */}}
+{{ $notes := partial "til/page-notes.html" . }}
+<header class="page-head reveal">
+  <span class="crosshair" aria-hidden="true"></span>
+  <nav class="eyebrow breadcrumb" aria-label="Breadcrumb"><a href="/til/">Notes</a><a href="/til/from/">Sources</a><span>{{ len $notes }} note{{ if ne (len $notes) 1 }}s{{ end }}</span></nav>
+  <h1>{{ .Title }}</h1>
+  <div class="sub"><p>Notes that link to {{ .Params.domain }}, newest first.</p></div>
+</header>
+<div class="list-body">
+  <ul class="notes-list">
+    {{ range $notes }}{{ partial "til/note.html" (dict "page" . "exclude" "" "onSource" true) }}{{ end }}
+  </ul>
+</div>
+{{ end }}

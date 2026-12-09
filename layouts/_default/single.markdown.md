@@ -6,12 +6,14 @@
 {{- $base := strings.TrimSuffix "/" site.BaseURL -}}
 {{- $meta := slice "By Saurabh Kumar" -}}
 {{- if eq .Section "blog" }}{{ $meta = $meta | append (.Date.Format "Jan 2, 2006") }}
-{{- else if eq .Section "til" }}{{ $meta = $meta | append (printf "TIL note, %s" (.Date.Format "Jan 2, 2006")) }}
+{{- else if eq .Section "til" }}{{ $meta = $meta | append (printf "Note, %s" (.Date.Format "Jan 2, 2006")) }}
 {{- else }}{{ with .Params.eyebrow }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
 {{- with .GetTerms "tags" }}{{ $t := slice }}{{ range . }}{{ $t = $t | append .Data.Term }}{{ end }}{{ $meta = $meta | append (printf "Tags: %s" (delimit $t ", ")) }}{{ end -}}
 {{- $sub := .Description | default .Params.lede | default (cond (ne .Params.tagline .Title) .Params.tagline "") -}}
 {{- $body := .RenderShortcodes | string -}}
-{{- with .Params.quote }}{{ $q := slice }}{{ range split (trim $body "\n") "\n" }}{{ $q = $q | append (trim (printf "> %s" .) " ") }}{{ end }}{{ $body = printf "%s\n>\n> — %s%s" (delimit $q "\n") (cond (ne .url nil) (printf "[%s](%s)" .author .url) .author) (cond (ne .context nil) (printf ", %s" .context) "") }}{{ end -}}
+{{- /* A link note ([source]) names its source under the header. */ -}}
+{{- $link := "" -}}
+{{- with partial "til/source.html" . }}{{ $link = printf "Link: [%s](%s) (%s), by %s%s" .title .url .domain .author (cond (ne .raw.context nil) (printf ", %v" .raw.context) "") }}{{ end -}}
 {{- if eq .Layout "projects" }}{{ $body = printf "%s%s" (strings.TrimRight "\n" $body) (partial "projects-markdown.md" .) }}{{ end -}}
 {{- $body = replaceRE `\]\(/` (printf "](%s/" $base) $body -}}
 {{- $body = replaceRE `(?m)^(\[[^\]]+\]:\s*)/` (printf "${1}%s/" $base) $body -}}
@@ -20,6 +22,10 @@
 {{ delimit $meta " · " }}
 
 Source: {{ .Permalink }}
+{{- with $link }}
+
+{{ . }}
+{{- end }}
 {{- with $sub }}
 
 > {{ . }}

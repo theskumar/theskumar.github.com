@@ -1,0 +1,21 @@
+{{- /* "More from this source": the other notes from a link note's domain,
+       newest first, after the note. Up to 5; with more, a last link to the
+       source page. Nothing when the note is the only one.
+       Context: dict "page" (the note) "src" (from partials/til/source.html). */ -}}
+{{- with .src.from -}}
+{{- $others := slice -}}
+{{- range partial "til/page-notes.html" . }}{{ if ne . $.page }}{{ $others = $others | append . }}{{ end }}{{ end -}}
+{{- with $others }}
+<section class="more-from" aria-labelledby="more-from-label">
+  <h2 class="list-label" id="more-from-label">More from this source</h2>
+  <ul>
+    {{- range first 5 . }}
+    <li><a href="{{ .RelPermalink }}"><span class="more-from-title">{{ (partial "til/source.html" .).title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a></li>
+    {{- end }}
+  </ul>
+  {{- if gt (len .) 5 }}
+  <p class="more-from-all"><a href="{{ $.src.from.RelPermalink }}">All {{ $.src.count }} notes <span aria-hidden="true">→</span></a></p>
+  {{- end }}
+</section>
+{{- end }}
+{{- end -}}

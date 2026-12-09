@@ -1,0 +1,20 @@
+{{- /* The line under a link note's title: author, context, domain.
+       "Matt Pocock, on code readability · x.com 2".
+       - The author is left out when the heading already names them
+         ("Uncle Bob Martin on X"); the context then starts the line, so
+         its first letter is capitalized.
+       - The domain is the only place it shows. With 2 or more notes from
+         that site it links to the source page and carries the count as
+         a chip; with 1, or on that source page ("here" true), it is text.
+       Context: dict "src" (from partials/til/source.html) "here" (bool). */ -}}
+{{- $s := .src -}}
+{{- $lead := "" -}}
+{{- if not $s.named }}{{ $lead = printf "<cite>%s</cite>" (htmlEscape $s.author) }}{{ end -}}
+{{- with $s.context }}{{ $lead = cond (eq $lead "") (strings.FirstUpper (string .)) (printf "%s, %s" $lead .) }}{{ end -}}
+<p class="note-source">{{ with $lead }}<span>{{ . | safeHTML }}</span>{{ end -}}
+{{- if and $s.from (ge $s.count 2) (not .here) -}}
+<a class="note-domain" href="{{ $s.from.RelPermalink }}" title="{{ $s.count }} notes from {{ $s.domain }}" aria-label="{{ $s.domain }}: {{ $s.count }} notes from this site">{{ $s.domain }}<span class="domain-count" aria-hidden="true">{{ $s.count }}</span></a>
+{{- else -}}
+<span class="note-domain">{{ $s.domain }}</span>
+{{- end }}</p>
+{{- /**/ -}}

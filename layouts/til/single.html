@@ -1,6 +1,9 @@
 {{ define "main" }}
-{{/* One TIL note at /til/<unix-ts>/: the page to share. Header mirrors a
-     Writing post; the body stays in TIL's sans. */}}
+{{/* One note at /til/<unix-ts>/: the page to share. Header mirrors a
+     Writing post; the body stays in the notes' sans. A link note
+     ([source] in front matter) is titled with its source, linked out, with
+     the author and domain under it, and ends with the other notes from
+     that domain. */}}
 {{ if ne (.Date.Unix | string) .File.ContentBaseName }}
   {{ errorf "%s: date %s doesn't match the filename timestamp; run scripts/check-til.py" .File.Path .Date }}
 {{ end }}
@@ -9,18 +12,22 @@
 {{ range $i, $n := $notes }}{{ if eq $n $ }}{{ $idx = $i }}{{ end }}{{ end }}
 {{ $newer := false }}{{ if gt $idx 0 }}{{ with index $notes (sub $idx 1) }}{{ $newer = dict "url" .RelPermalink "text" (.Title | truncate 48) }}{{ end }}{{ end }}
 {{ $older := false }}{{ with index $notes (add $idx 1) | default false }}{{ $older = dict "url" .RelPermalink "text" (.Title | truncate 48) }}{{ end }}
+{{ $src := partial "til/source.html" . }}
 {{ $meta := slice }}
 {{ with partial "til/week-of.html" . }}{{ $meta = $meta | append (printf `<a href="%s">Week of %s</a>` .RelPermalink ((time.AsTime .Params.week).Format "Jan 2")) }}{{ end }}
-{{ with partial "til/discuss-url.html" . }}{{ $meta = $meta | append (printf `<a href="%s">Discuss</a>` .) }}{{ end }}
-<article class="post til-note">
-{{ partial "post-header.html" (dict "page" . "eyebrow" (`<a href="/til/">TIL</a>` | safeHTML) "meta" (apply $meta "safeHTML" ".")) }}
+{{ with partial "til/discuss-link.html" . }}{{ $meta = $meta | append (string .) }}{{ end }}
+{{ $head := dict "page" . "eyebrow" (`<a href="/til/">Notes</a>` | safeHTML) "meta" (apply $meta "safeHTML" ".") }}
+{{ with $src }}{{ $head = merge $head (dict "title" (partial "til/source-title.html" . | safeHTML) "sub" (partial "til/source-line.html" (dict "src" . "here" false) | safeHTML)) }}{{ end }}
+<article class="post til-note{{ if $src }} is-link{{ end }}">
+{{ partial "post-header.html" $head }}
 <div class="note-body reveal">
-  {{ partial "note-content.html" . }}
+  {{ .Content }}
 </div>
 {{ with .GetTerms "tags" }}
 <p class="article-tags">Tagged{{ range . }}<a href="{{ .RelPermalink }}" class="tag">{{ .Data.Term }}</a>{{ end }}</p>
 {{ end }}
 {{ partial "page-markdown.html" . }}
+{{ with $src }}{{ partial "til/more-from.html" (dict "page" $ "src" .) }}{{ end }}
 {{ partial "series/nav.html" . }}
 {{ partial "pager.html" (dict "label" "More notes" "newer" $newer "older" $older) }}
 </article>

@@ -1,7 +1,7 @@
 {{ define "main" }}
-{{/* The TIL stream: full notes, newest first, 10 per page (/til/page/N/). */}}
+{{/* The notes stream: full notes, newest first, 10 per page (/til/page/N/). */}}
 {{ $pager := .Paginate (partial "til/notes.html" .) 10 }}
-{{ partial "til/head.html" (dict "active" "Notes" "title" .Title "lede" .Params.lede) }}
+{{ partial "til/head.html" (dict "active" "Latest" "title" .Title "lede" .Params.lede) }}
 <div class="list-body">
   <ul class="notes-list home-notes">
     {{ range $pager.Pages }}{{ partial "til/note.html" (dict "page" . "exclude" "") }}{{ end }}

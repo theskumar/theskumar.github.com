@@ -8,8 +8,11 @@ Rules (see AGENTS.md, "TIL"):
   The week pages are built from the filename, the note page from `date`;
   if they differ, the note drops out of its week and the feed.
 - `title` is set; only known keys are used.
-- A quote note's [quote] table has an author, an http(s) url and, optionally,
-  a one-line context.
+- A link note's [source] table has an author and an http(s) url with a host
+  (the domain comes from it), and, optionally, a one-line title (the
+  source's title) and a one-line context. The body is free Markdown; quoted
+  words go in > blockquotes. The old [quote] table is rejected: it was
+  renamed to [source] when quote notes became link notes.
 - Every tag, on notes and on Writing posts, is in data/tags.json, and no
   item carries a tag next to its own parent (the tag page rolls children up).
 - Every series has a content/series/<slug>/_index.md.
@@ -31,8 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NOTES = ROOT / "content/til"
 BLOG = ROOT / "content/blog"
-NOTE_KEYS = {"title", "date", "tags", "series", "mastodon", "anchor", "aliases", "quote"}
-QUOTE_KEYS = {"author", "url", "context"}
+NOTE_KEYS = {"title", "date", "tags", "series", "mastodon", "anchor", "aliases", "source"}
+SOURCE_KEYS = {"url", "author", "title", "context"}
 SERIES = ROOT / "content/series"
 
 
@@ -72,21 +75,25 @@ def check_note(path: Path, vocab: set[str]) -> list[str]:
     elif int(date.timestamp()) != int(path.stem):
         errors.append(f"date {date:%Y-%m-%dT%H:%M:%SZ} doesn't match the filename "
                       f"(expected {datetime.fromtimestamp(int(path.stem), timezone.utc):%Y-%m-%dT%H:%M:%SZ})")
-    if unknown := set(fm) - NOTE_KEYS:
-        errors.append(f"unknown keys: {sorted(unknown)}")
     if "quote" in fm:
-        q = fm["quote"]
-        if not isinstance(q, dict):
-            errors.append("quote must be a table: [quote] with author, url, context")
+        errors.append("[quote] is now [source] (same author, url, context); "
+                      "put the quoted words in > blockquotes in the body")
+    if unknown := set(fm) - NOTE_KEYS - {"quote"}:
+        errors.append(f"unknown keys: {sorted(unknown)}")
+    if "source" in fm:
+        s = fm["source"]
+        if not isinstance(s, dict):
+            errors.append("source must be a table: [source] with url, author, title, context")
         else:
-            if unknown := set(q) - QUOTE_KEYS:
-                errors.append(f"unknown [quote] keys: {sorted(unknown)}")
-            if not str(q.get("author", "")).strip():
-                errors.append("[quote] needs an author")
-            if not re.match(r"https?://", str(q.get("url", ""))):
-                errors.append("[quote] needs a url to the exact source (http or https)")
-            if "\n" in str(q.get("context", "")):
-                errors.append("[quote] context must be one line")
+            if unknown := set(s) - SOURCE_KEYS:
+                errors.append(f"unknown [source] keys: {sorted(unknown)}")
+            if not isinstance(s.get("author"), str) or not s["author"].strip():
+                errors.append("[source] needs an author")
+            if not re.match(r"https?://[^/\s?#]+", str(s.get("url", ""))):
+                errors.append("[source] needs a url to the exact source (http or https, with a host)")
+            for key in ("title", "context"):
+                if key in s and (not isinstance(s[key], str) or not s[key].strip() or "\n" in s[key]):
+                    errors.append(f"[source] {key} must be one non-empty line")
     errors += tag_problems(fm, vocab)
     return errors
 

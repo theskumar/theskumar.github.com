@@ -1,0 +1,5 @@
+{{- /* A link note's title: the heading from partials/til/source.html,
+       linked to the exact source, with the ↗ arrow. Goes inside the
+       note's heading. Context: that dict. */ -}}
+<a href="{{ .url }}" class="source-link">{{ .title }}{{ partial "til/arrow.html" "source-arrow" }}</a>
+{{- /**/ -}}

@@ -17,7 +17,7 @@ A snapshot of what's on my plate right now: work, learning, life. Inspired by [n
 
 Wrapped up as technical lead for backend and infrastructure on a C. S. Lewis project: a CMS and an interactive mobile app built around his writing, not an e-book reader. It's close to launch.
 
-**Research:** Reading and experimenting on how agents remember, find things, and get their work checked. Lately: shrinking long agent sessions without a model call (it became [Pi Pocket Blackhole](https://github.com/theskumar/pi-pocket-blackhole)), hybrid search and embeddings, and evals that measure what a human still has to fix after an agent's pass. Shorter findings land in [TIL](/til/).
+**Research:** Reading and experimenting on how agents remember, find things, and get their work checked. Lately: shrinking long agent sessions without a model call (it became [Pi Pocket Blackhole](https://github.com/theskumar/pi-pocket-blackhole)), hybrid search and embeddings, and evals that measure what a human still has to fix after an agent's pass. Shorter findings land in [Notes](/til/).
 
 **Product:** Learning product work: picking what to build, and how to tell if it worked. My bet is that code keeps getting cheaper to write, so deciding what to build becomes the scarce skill. Practising on client work. Finished *Inspired*; reading *The Mom Test* now.
 

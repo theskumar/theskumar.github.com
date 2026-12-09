@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{/* /til/from/: every domain that link notes point to, most notes first. */}}
+{{ $rows := slice }}
+{{ range .RegularPages }}{{ $rows = $rows | append (dict "page" . "n" (len .Params.notes)) }}{{ end }}
+{{ $rows = sort (sort $rows "page.Title") "n" "desc" }}
+{{ partial "til/head.html" (dict "active" "" "title" .Title "lede" .Params.lede) }}
+<div class="index">
+  <ul class="blog-posts">
+    {{ range $rows }}
+    <li class="entry">
+      <a href="{{ .page.RelPermalink }}">
+        <div class="entry-row">
+          <span class="entry-title">{{ .page.Title }}</span>
+          <span class="entry-meta">{{ .n }} note{{ if ne .n 1 }}s{{ end }}</span>
+        </div>
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

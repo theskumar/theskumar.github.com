@@ -1,0 +1,6 @@
+{{- /* The domain of a URL, as link notes show it: the host, lower case,
+       without a leading "www.". "https://www.wired.com/story/…" gives
+       "wired.com". The source pages adapter (content/til/from/_content.gotmpl)
+       and partials/til/source.html both call it, so they always agree.
+       Context: the URL. */ -}}
+{{- return strings.TrimPrefix "www." (lower (urls.Parse .).Hostname) -}}

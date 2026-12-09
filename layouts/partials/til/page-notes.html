@@ -1,4 +1,5 @@
-{{/* Notes on a week page, newest first. Context: the week page. */}}
+{{/* Notes listed by a week page or a source page (params.notes: note IDs,
+     newest first), as pages. Context: the week or source page. */}}
 {{ $out := slice }}
 {{ range .Params.notes }}{{ with site.GetPage (printf "/til/%s" .) }}{{ $out = $out | append . }}{{ end }}{{ end }}
 {{ return $out }}

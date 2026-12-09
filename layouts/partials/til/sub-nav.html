@@ -1,6 +1,7 @@
-{{/* TIL section links. Context: the active label. */}}
-<nav class="eyebrow sub-nav" aria-label="TIL sections">
-  {{- range slice (slice "Notes" "/til/") (slice "Archive" "/til/archive/") (slice "Tags" "/tags/") (slice "Series" "/series/") -}}
+{{/* Notes section links. Context: the active label. The stream is
+     "Latest", so it does not repeat "Notes", the site nav label. */}}
+<nav class="eyebrow sub-nav" aria-label="Notes sections">
+  {{- range slice (slice "Latest" "/til/") (slice "Archive" "/til/archive/") (slice "Tags" "/tags/") (slice "Series" "/series/") -}}
   <a href="{{ index . 1 }}"{{ if eq (index . 0) $ }} class="active" aria-current="page"{{ end }}>{{ index . 0 }}</a>
   {{- end -}}
 </nav>

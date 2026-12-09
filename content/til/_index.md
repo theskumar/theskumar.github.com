@@ -1,5 +1,5 @@
 +++
-title = "Things I Learned"
+title = "Notes"
 layout = "til-home"
 outputs = ["html", "tilrss"]
 lede = "Short, dated notes on things I've learned. Longer write-ups live in [Writing](/)."

@@ -11,7 +11,7 @@
 <article class="post page-prose projects">
   <div class="post-body reveal">{{ .Content }}</div>
   {{ $kinds := dict "oss" "Open source" "community" "Community" "personal" "Personal" }}
-  {{ range site.Data.projects.themes }}
+  {{ range hugo.Data.projects.themes }}
   {{ $theme := .id }}
   <section class="theme reveal" id="{{ .id }}">
     <header class="theme-head">
@@ -20,7 +20,7 @@
     </header>
     <div>
       <ul class="theme-items">
-      {{ range where site.Data.projects.projects "theme" $theme }}
+      {{ range where hugo.Data.projects.projects "theme" $theme }}
         <li>
           <h3>
             {{- if .url }}<a class="project-name" href="{{ .url }}">{{ .name }}</a>{{ else }}<span class="project-name">{{ .name }}</span>{{ end }}

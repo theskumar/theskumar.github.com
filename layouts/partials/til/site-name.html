@@ -1,0 +1,8 @@
+{{- /* A site's everyday name for a link note's heading when [source] has
+       no title: "Uncle Bob Martin on X". Known domains get their brand
+       name; any other domain is used as is. Context: the domain. */ -}}
+{{- $names := dict
+    "x.com" "X" "twitter.com" "X" "bsky.app" "Bluesky" "threads.net" "Threads"
+    "mastodon.social" "Mastodon" "linkedin.com" "LinkedIn" "youtube.com" "YouTube"
+    "github.com" "GitHub" "news.ycombinator.com" "Hacker News" "reddit.com" "Reddit" -}}
+{{- return (index $names . | default .) -}}

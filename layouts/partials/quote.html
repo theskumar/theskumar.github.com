@@ -1,6 +1,6 @@
 {{- /* A quote: the words, then "— Author, context", the name linking to the
-       exact source. Used by TIL quote notes (front matter [quote]) and the
-       quote shortcode in posts. Context: dict "author" "url" "context"
+       exact source. Used by the quote shortcode in posts (link notes use
+       plain > blockquotes and [source] instead). Context: dict "author" "url" "context"
        (Markdown, one line, optional) "html" (the quoted text, rendered) "page". */ -}}
 <figure class="quote">
   <blockquote{{ with .url }} cite="{{ . }}"{{ end }}>

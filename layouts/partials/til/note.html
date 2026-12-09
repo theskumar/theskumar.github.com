@@ -1,24 +1,32 @@
-{{/* A note in a list (home, week, tag and series pages), shown in full:
-     title (links to the note's page), date, body, a Discuss link to the
-     Mastodon thread (if any), tags. On wide screens the
-     date and tags sit in a left margin. The id keeps old
-     /til/weekly/…html#anchor links working.
+{{/* A note in a list (home, week, source, tag and series pages), shown in
+     full. Three zones:
+       margin  the date (on phones, above the title)
+       middle  title, body; a link note adds its source line
+       foot    tags, then "Discuss ↗" (the Mastodon thread, if any)
+     The id keeps old /til/weekly/…html#anchor links working.
      Context: dict "page" "exclude" (tag to leave out) "h" (title heading
-     level: 2 by default, 3 under a section heading).
-     A quote note ([quote] in front matter) has no title row: the quote
-     carries it, and the date links to the note's page instead. */}}
+     level: 2 by default, 3 under a section heading) "onSource" (true on a
+     source page: the domain is text, not a link to that page).
+     A link note ([source] in front matter) is titled with its source: the
+     title links out, and the date links to the note's page instead. */}}
 {{ $p := .page }}
 {{ $h := .h | default 2 }}
-<li id="{{ $p.Params.anchor | default $p.File.ContentBaseName }}" class="note{{ if $p.Params.quote }} is-quote{{ end }}">
-  {{- if $p.Params.quote }}
-  <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="{{ $p.Title }}, {{ $p.Date.Format "Jan 2, 2006" }}"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></a>
+{{ $src := partial "til/source.html" $p }}
+<li id="{{ $p.Params.anchor | default $p.File.ContentBaseName }}" class="note{{ if $src }} is-link{{ end }}">
+  {{- with $src }}
+  <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="Note page: {{ $p.Title }}, {{ $p.Date.Format "Jan 2, 2006" }}"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></a>
+  <div class="note-head">
+    <h{{ $h }} class="note-title">{{ partial "til/source-title.html" . }}</h{{ $h }}>
+    {{ partial "til/source-line.html" (dict "src" . "here" $.onSource) }}
+  </div>
   {{- else }}
-  <h{{ $h }} class="note-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h{{ $h }}>
   <time class="note-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time>
+  <h{{ $h }} class="note-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h{{ $h }}>
   {{- end }}
-  <div class="note-body">{{ partial "note-content.html" $p }}</div>
-  {{- with partial "til/discuss-url.html" $p }}
-  <p class="note-discuss"><a href="{{ . }}">Discuss on Mastodon <span aria-hidden="true">→</span></a></p>
+  <div class="note-body">{{ $p.Content }}</div>
+  {{- $tags := partial "til/note-tags.html" (dict "page" $p "exclude" .exclude) }}
+  {{- $discuss := partial "til/discuss-link.html" $p }}
+  {{- if or (trim $tags " \n") $discuss }}
+  <div class="note-foot">{{ $tags }}{{ with $discuss }}<p class="note-links">{{ . }}</p>{{ end }}</div>
   {{- end }}
-  {{ partial "til/note-tags.html" (dict "page" $p "exclude" .exclude) }}
 </li>

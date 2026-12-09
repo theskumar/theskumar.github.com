@@ -1,0 +1,8 @@
+{{- /* "Discuss ↗": the link to a note's Mastodon thread, or "". The arrow
+       marks it as leaving the site; the label and tooltip name Mastodon.
+       Context: the note. */ -}}
+{{- $out := "" -}}
+{{- with partial "til/discuss-url.html" . -}}
+  {{- $out = printf "<a href=\"%s\" class=\"discuss-link\" title=\"Discuss on Mastodon\" aria-label=\"Discuss on Mastodon\">Discuss%s</a>" . (partial "til/arrow.html" "discuss-arrow") | safeHTML -}}
+{{- end -}}
+{{- return $out -}}

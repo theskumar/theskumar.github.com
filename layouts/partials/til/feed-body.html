@@ -1,0 +1,8 @@
+{{- /* A page's body as HTML for a feed. A link note ([source]) starts with
+       its source title, linked, and the author and domain line, as on the
+       site (the domain as text: feeds need no site-relative links);
+       everything else is .Content. Used by /til/rss.xml and the tag
+       feeds (_default/rss.xml). Context: the page. */ -}}
+{{- $head := "" -}}
+{{- with partial "til/source.html" . }}{{ $head = printf "<h3>%s</h3>%s" (partial "til/source-title.html" .) (partial "til/source-line.html" (dict "src" . "here" true)) }}{{ end -}}
+{{- return (printf "%s%s" $head .Content | safeHTML) -}}
