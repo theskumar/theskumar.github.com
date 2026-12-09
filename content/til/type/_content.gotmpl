@@ -1,0 +1,35 @@
+{{/*
+  Type pages: /til/type/<id>/, one per note type in data/note-types.toml
+  that has notes. Notes come from partials/til/note-index.html, which
+  takes each note's type with partials/til/kind.html, the rule the note
+  templates use ([source] means "link", else front matter kind). Each page
+  gets params.kind and params.notes (IDs, newest first). Like source pages,
+  they are listed only in their own section (build.list "local"), and the
+  build map spells out render and publishResources. Restart hugo server
+  after you change a note's kind.
+*/}}
+{{ $byKind := dict }}
+{{ range partialCached "til/note-index.html" "notes" }}
+  {{ $n := . }}
+  {{ with $n.kind }}
+    {{ $byKind = merge $byKind (dict . ((index $byKind . | default slice) | append $n.id)) }}
+  {{ end }}
+{{ end }}
+
+{{ range $i, $t := (index hugo.Data "note-types").types }}
+  {{ with index $byKind $t.id }}
+    {{ $ids := sort . "value" "desc" }}
+    {{ $.AddPage (dict
+        "path" $t.id
+        "url" (printf "/til/type/%s/" $t.id)
+        "kind" "page"
+        "layout" "til-kind"
+        "title" $t.name
+        "weight" (add $i 1)
+        "dates" (dict "date" (time.AsTime (int (index $ids 0))))
+        "build" (dict "list" "local" "render" "always" "publishResources" true)
+        "outputs" (slice "html")
+        "params" (dict "kind" $t.id "notes" $ids)
+    ) }}
+  {{ end }}
+{{ end }}

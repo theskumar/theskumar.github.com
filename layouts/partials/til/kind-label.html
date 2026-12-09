@@ -1,0 +1,8 @@
+{{- /* A note's type label: a small colored square and the type name in
+       uppercase mono, linked to /til/type/<id>/ (after Chris Coyier's
+       notes). The square takes its color from the type's token; the word
+       stays muted, so the label reads without color. Nothing for a note
+       without a type. Context: the note. */ -}}
+{{- with partial "til/kind-info.html" (partial "til/kind.html" .Params) -}}
+<a class="note-kind" href="{{ (printf "/til/type/%s/" .id) | relURL }}"><span class="note-kind-mark" style="{{ printf "--kind-color: var(%s)" .color | safeCSS }}" aria-hidden="true"></span>{{ .name }}</a>
+{{- end -}}

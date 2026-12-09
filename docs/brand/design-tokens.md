@@ -96,6 +96,12 @@ Each color token holds a light and a dark value, through `light-dark()`.
 | `--code-color` | `light-dark(#1D1810, #E7E1D2)` | Code text |
 | `--tag-bg` | `light-dark(#EEEADF, #29251D)` | Tag and chip background |
 | `--tag-text` | `light-dark(#5D584B, #B4AC99)` | Tag and chip text |
+| `--type-link` | `light-dark(#3A5F7D, #8FB3CF)` | Note type mark: Link (slate) |
+| `--type-tool` | `light-dark(#3F6B2A, #9DBF7E)` | Note type mark: Tool (moss) |
+| `--type-idea` | `light-dark(#8A5A00, #D9A84E)` | Note type mark: Idea (ochre) |
+| `--type-observation` | `light-dark(#A12C3B, #E8878F)` | Note type mark: Observation (brick) |
+
+The four `--type-*` colors only fill the small square in a note's type label (`layouts/partials/til/kind-label.html`). The word beside it stays `--muted`, so the label reads without color, and ember stays the one signal color.
 
 Syntax colors for code blocks are in `layouts/partials/syntax.css`, outside the token set; each passes 4.5:1 on `--code-bg`.
 

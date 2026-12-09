@@ -1,0 +1,22 @@
+{{- /* Every published note, read from its file, for the content adapters
+       (source pages, type pages), which cannot see pages yet. Returns a
+       slice of dict "id" (unix-ts) "kind" (partials/til/kind.html) "domain"
+       ([source] url, partials/til/domain.html, or ""). Leaves out drafts and
+       notes dated in the future, which Hugo does not publish. Call it with
+       partialCached; the context is unused. */ -}}
+{{- $out := slice -}}
+{{- range os.ReadDir "content/til" -}}
+  {{- with findRESubmatch `^(\d{10})\.md$` .Name 1 -}}
+    {{- $id := index (index . 0) 1 -}}
+    {{- $text := os.ReadFile (printf "content/til/%s.md" $id) -}}
+    {{- with findRESubmatch `(?s)^\+\+\+\n(.*?)\n\+\+\+` $text 1 -}}
+      {{- $fm := (resources.FromString (printf "til-front-matter/%s.toml" $id) (index (index . 0) 1)) | transform.Unmarshal -}}
+      {{- if and (not $fm.draft) (le (int $id) now.Unix) -}}
+        {{- $domain := "" -}}
+        {{- with $fm.source }}{{ with .url }}{{ $domain = partial "til/domain.html" . }}{{ end }}{{ end -}}
+        {{- $out = $out | append (dict "id" $id "kind" (partial "til/kind.html" $fm) "domain" $domain) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

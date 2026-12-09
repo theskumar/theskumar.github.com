@@ -92,6 +92,13 @@
 
       --tag-bg:           light-dark(#EEEADF,            #29251D);
       --tag-text:         light-dark(#5D584B,            #B4AC99);
+
+      /* Note types (data/note-types.toml): the small square in a type label.
+         Marks only, never text or fills. */
+      --type-link:        light-dark(#3A5F7D,            #8FB3CF);
+      --type-tool:        light-dark(#3F6B2A,            #9DBF7E);
+      --type-idea:        light-dark(#8A5A00,            #D9A84E);
+      --type-observation: light-dark(#A12C3B,            #E8878F);
   }
 
   [data-theme="light"] { color-scheme: light; }
@@ -923,14 +930,14 @@
   :is(nav.site-nav a, a.title, .theme-toggle, .eyebrow a, .post-meta a, .page-md a, .page-md-copy,
       footer.site-footer a, .panel h2 a, .pager-nav a, .btn,
       .note-title a, .post-body details > summary, .diagram-replay),
-  :is(.note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a) { position: relative; }
+  :is(.note-kind, .note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a) { position: relative; }
   :is(nav.site-nav a, a.title, .theme-toggle, .eyebrow a, .post-meta a, .page-md a, .page-md-copy,
       footer.site-footer a, .panel h2 a, .pager-nav a, .btn,
       .note-title a, .post-body details > summary, .diagram-replay)::after {
       content: ""; position: absolute; left: 50%; top: 50%;
       width: max(100%, var(--tap)); height: max(100%, var(--tap)); transform: translate(-50%, -50%);
   }
-  :is(.note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a)::after {
+  :is(.note-kind, .note-tags .tag, .note-links a, .more-from-all a, .social-row a, a.note-date, .quote figcaption a)::after {
       content: ""; position: absolute; left: 50%; top: 50%;
       width: max(100%, var(--tap-dense)); height: max(100%, var(--tap-dense)); transform: translate(-50%, -50%);
   }
@@ -983,8 +990,8 @@
      reading-width line. Tags sit in the foot, not the margin, so every
      note's margin holds the same one thing. */
   .notes-list > .note {
-      display: grid; grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "date" "title" "body" "foot";
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "kind date" "title title" "body body" "foot foot";
       padding: var(--space-6) 0; border-bottom: 1px solid var(--hairline);
   }
   .notes-list > .note:first-child { padding-top: var(--space-2); }
@@ -993,13 +1000,13 @@
   .note-title a { color: var(--heading); text-decoration: none; }
   .note-title a:hover { color: var(--accent); }
   .note-date {
-      grid-area: date; margin-bottom: 0.45rem;
+      grid-area: date; margin-bottom: 0.45rem; justify-self: end; align-self: center;
       font-family: var(--font-mono); font-size: var(--text-label); color: var(--muted);
       text-transform: uppercase; letter-spacing: var(--tracking-meta);
   }
   .note-body { grid-area: body; min-width: 0; }
   /* A link note's title links out to its source, so its date links to the note's page. */
-  a.note-date { text-decoration: none; justify-self: start; }
+  a.note-date { text-decoration: none; }
   a.note-date:hover { color: var(--accent); }
   .note-body > :first-child { margin-top: 0; }
   .note-body > :last-child { margin-bottom: 0; }
@@ -1033,14 +1040,35 @@
   }
   a.note-domain:hover .domain-count { background: var(--border-strong); color: var(--heading); }
   .is-link .note-body blockquote { font-style: normal; color: var(--text); }
+  /* Note type label (partials/til/kind-label.html): a small square in the
+     type's color, then the name in muted uppercase mono. Phones: one row
+     above the note, label left, date right. Wide screens: the date in the
+     margin, the label above the title on the same line. */
+  .note-kind-row { grid-area: kind; align-self: center; margin-bottom: 0.45rem; }
+  .note-kind {
+      display: inline-flex; align-items: center; gap: 0.6em;
+      font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500;
+      letter-spacing: var(--tracking-caps); text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+  }
+  .note-kind:hover { color: var(--accent); }
+  .note-kind-mark { display: inline-block; flex: none; width: 0.62em; height: 0.62em; border-radius: 1px; background: var(--kind-color); }
+  .post-header .eyebrow .note-kind { color: var(--muted); }
+  .post-header .eyebrow .note-kind:hover { color: var(--accent); }
+  .kind-title .note-kind-mark { width: 0.32em; height: 0.32em; margin-right: 0.35em; vertical-align: 0.12em; }
+  .kind-list .note-kind-mark { margin-right: 0.6em; vertical-align: 0.1em; }
+  .kind-list .entry-desc { margin: var(--space-1) 0 0; font-size: var(--text-small); color: var(--muted); }
   @media (min-width: 760px) {
       .notes-list > .note {
           grid-template-columns: var(--margin-col) minmax(0, var(--measure));
-          grid-template-areas: "date title" ". body" ". foot";
+          grid-template-areas: "date kind" ". title" ". body" ". foot";
           column-gap: var(--margin-gap);
       }
-      .note-date, .note-title, .note-head { align-self: baseline; }
-      .note-date { margin: 0; }
+      .note-date { justify-self: start; align-self: baseline; margin: 0; }
+      .note-kind-row { align-self: baseline; margin-bottom: var(--space-2); }
+      /* A note without a type: the date sits on the title's line. */
+      .notes-list > .note:not(:has(.note-kind-row)) { grid-template-areas: "date title" ". body" ". foot"; }
+      .note-title, .note-head { align-self: baseline; }
   }
   /* Foot row under the body: tags, then "Discuss ↗" (the Mastodon thread). */
   .note-foot {

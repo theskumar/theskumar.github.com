@@ -1,0 +1,31 @@
+# Note types: the front matter key `kind` on notes in content/til/.
+# (`type` would be simpler, but Hugo reserves it: it picks the layout.)
+# A note with [source] is always a link note and sets no `kind`.
+# Order here is display order. `color` names a token in :root of
+# layouts/partials/style.html (documented in docs/brand/design-tokens.md).
+# scripts/check-til.py reads this file; keep the ids stable, they are URLs
+# (/til/type/<id>/).
+
+[[types]]
+id = "link"
+name = "Link"
+description = "Something worth reading, quoted, with what I make of it."
+color = "--type-link"
+
+[[types]]
+id = "tool"
+name = "Tool"
+description = "A tool, library, model or app: what it does and where it fits."
+color = "--type-tool"
+
+[[types]]
+id = "idea"
+name = "Idea"
+description = "An argument or principle worth keeping, mine or someone else's."
+color = "--type-idea"
+
+[[types]]
+id = "observation"
+name = "Observation"
+description = "Something I noticed, measured or ran into."
+color = "--type-observation"

@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{/* Every note of one type, /til/type/<id>/. Pages come from
+     content/til/type/_content.gotmpl; the type's name, description and
+     color are in data/note-types.toml. */}}
+{{ $notes := partial "til/page-notes.html" . }}
+{{ $t := partial "til/kind-info.html" .Params.kind }}
+<header class="page-head reveal">
+  <span class="crosshair" aria-hidden="true"></span>
+  <nav class="eyebrow breadcrumb" aria-label="Breadcrumb"><a href="/til/">Notes</a><a href="/til/type/">Types</a><span>{{ len $notes }} note{{ if ne (len $notes) 1 }}s{{ end }}</span></nav>
+  <h1 class="kind-title"><span class="note-kind-mark" style="{{ printf "--kind-color: var(%s)" $t.color | safeCSS }}" aria-hidden="true"></span>{{ .Title }}</h1>
+  <div class="sub"><p>{{ $t.description }}</p></div>
+</header>
+<div class="list-body">
+  <ul class="notes-list">
+    {{ range $notes }}{{ partial "til/note.html" (dict "page" . "exclude" "") }}{{ end }}
+  </ul>
+</div>
+{{ end }}

@@ -2,31 +2,22 @@
   Source pages for link notes: /til/from/<domain>/, one per domain that a
   note's [source] url points to ("4 notes from wired.com").
 
-  The adapter reads each note's front matter (content/til/<unix-ts>.md) and
-  takes the domain from [source] url with partials/til/domain.html, the
-  same partial the note templates use. Each page gets params.domain and
-  params.notes (the notes' IDs, newest first); templates read that
-  instead of recomputing. Pages are listed only in their own section
-  (build.list "local"), so they stay out of site.RegularPages, the sitemap
-  and the feeds. The build map must also set render and publishResources:
-  keys left out of it here turn off, and the page is not written. hugo server does not rerun this adapter when a note
-  changes: restart it after you add or edit a link note.
+  Notes come from partials/til/note-index.html, which reads each note's
+  front matter (drafts and future notes left out) and takes the domain
+  with partials/til/domain.html, the same partial the note templates use.
+  Each page gets params.domain and params.notes (the notes' IDs, newest
+  first); templates read that instead of recomputing. Pages are listed
+  only in their own section (build.list "local"), so they stay out of
+  site.RegularPages, the sitemap and the feeds. The build map must also
+  set render and publishResources: keys left out of it here turn off, and
+  the page is not written. hugo server does not rerun this adapter when a
+  note changes: restart it after you add or edit a link note.
 */}}
 {{ $byDomain := dict }}
-{{ range os.ReadDir "content/til" }}
-  {{ with findRESubmatch `^(\d{10})\.md$` .Name 1 }}
-    {{ $id := index (index . 0) 1 }}
-    {{ $text := os.ReadFile (printf "content/til/%s.md" $id) }}
-    {{ with findRESubmatch `(?s)^\+\+\+\n(.*?)\n\+\+\+` $text 1 }}
-      {{ $fm := (resources.FromString (printf "til-front-matter/%s.toml" $id) (index (index . 0) 1)) | transform.Unmarshal }}
-      {{/* Drafts and future notes are not published, so they make no source page or count. */}}
-      {{ if and (not $fm.draft) (le (int $id) now.Unix) }}
-        {{ with $fm.source }}{{ with .url }}
-          {{ $d := partial "til/domain.html" . }}
-          {{ $byDomain = merge $byDomain (dict $d ((index $byDomain $d | default slice) | append $id)) }}
-        {{ end }}{{ end }}
-      {{ end }}
-    {{ end }}
+{{ range partialCached "til/note-index.html" "notes" }}
+  {{ $n := . }}
+  {{ with $n.domain }}
+    {{ $byDomain = merge $byDomain (dict . ((index $byDomain . | default slice) | append $n.id)) }}
   {{ end }}
 {{ end }}
 

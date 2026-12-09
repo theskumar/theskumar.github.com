@@ -1,0 +1,6 @@
+{{- /* A note type's entry in data/note-types.toml (id, name, description,
+       color), or false. Context: the type id. */ -}}
+{{- $out := false -}}
+{{- $id := . -}}
+{{- range (index hugo.Data "note-types").types }}{{ if eq .id $id }}{{ $out = . }}{{ end }}{{ end -}}
+{{- return $out -}}

@@ -16,7 +16,10 @@
 {{ $meta := slice }}
 {{ with partial "til/week-of.html" . }}{{ $meta = $meta | append (printf `<a href="%s">Week of %s</a>` .RelPermalink ((time.AsTime .Params.week).Format "Jan 2")) }}{{ end }}
 {{ with partial "til/discuss-link.html" . }}{{ $meta = $meta | append (string .) }}{{ end }}
-{{ $head := dict "page" . "eyebrow" (`<a href="/til/">Notes</a>` | safeHTML) "meta" (apply $meta "safeHTML" ".") }}
+{{/* Eyebrow: the note's type label. The site nav already marks Notes as
+     the current section, so "Notes" shows only for a note without a type. */}}
+{{ $eyebrow := partial "til/kind-label.html" . | default `<a href="/til/">Notes</a>` }}
+{{ $head := dict "page" . "eyebrow" ($eyebrow | safeHTML) "meta" (apply $meta "safeHTML" ".") "date" (partial "til/date.html" .Date) }}
 {{ with $src }}{{ $head = merge $head (dict "title" (partial "til/source-title.html" . | safeHTML) "sub" (partial "til/source-line.html" (dict "src" . "here" false) | safeHTML)) }}{{ end }}
 <article class="post til-note{{ if $src }} is-link{{ end }}">
 {{ partial "post-header.html" $head }}

@@ -35,6 +35,8 @@
       <link>{{ .Permalink }}</link>
       <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
       <guid>{{ .Permalink }}</guid>
+      {{- if eq .Section "til" }}{{ with partial "til/kind-info.html" (partial "til/kind.html" .Params) }}
+      <category>{{ .name }}</category>{{ end }}{{ end }}
       <description>{{ partial "til/feed-body.html" . | transform.XMLEscape | safeHTML }}</description>
     </item>
     {{- end }}

@@ -106,6 +106,20 @@
       "soft": {
         "$value": "{color.brick.300-a12}"
       }
+    },
+    "type": {
+      "link": {
+        "$value": "{color.slate.300}"
+      },
+      "tool": {
+        "$value": "{color.moss.300}"
+      },
+      "idea": {
+        "$value": "{color.ochre.300}"
+      },
+      "observation": {
+        "$value": "{color.brick.300}"
+      }
     }
   },
   "shadow": {

@@ -13,6 +13,11 @@ Rules (see AGENTS.md, "TIL"):
   source's title) and a one-line context. The body is free Markdown; quoted
   words go in > blockquotes. The old [quote] table is rejected: it was
   renamed to [source] when quote notes became link notes.
+- Every note has a type (data/note-types.toml). A link note ([source]) is
+  "link" and needs no `kind`; any other note must set `kind` to a known
+  type other than "link". `kind = "link"` without [source] is rejected, and
+  so is a link note with another `kind`. (The key is `kind`, not `type`:
+  Hugo reserves `type` to pick a layout.)
 - Every tag, on notes and on Writing posts, is in data/tags.json, and no
   item carries a tag next to its own parent (the tag page rolls children up).
 - Every series has a content/series/<slug>/_index.md.
@@ -34,9 +39,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NOTES = ROOT / "content/til"
 BLOG = ROOT / "content/blog"
-NOTE_KEYS = {"title", "date", "tags", "series", "mastodon", "anchor", "aliases", "source"}
+NOTE_KEYS = {"title", "date", "tags", "series", "mastodon", "anchor", "aliases", "source", "kind"}
 SOURCE_KEYS = {"url", "author", "title", "context"}
 SERIES = ROOT / "content/series"
+NOTE_TYPES = ROOT / "data/note-types.toml"
 
 
 def tag_problems(fm: dict, vocab: dict) -> list[str]:
@@ -75,10 +81,23 @@ def check_note(path: Path, vocab: set[str]) -> list[str]:
     elif int(date.timestamp()) != int(path.stem):
         errors.append(f"date {date:%Y-%m-%dT%H:%M:%SZ} doesn't match the filename "
                       f"(expected {datetime.fromtimestamp(int(path.stem), timezone.utc):%Y-%m-%dT%H:%M:%SZ})")
+    kinds = {t["id"] for t in tomllib.loads(NOTE_TYPES.read_text(encoding="utf-8"))["types"]}
+    kind = fm.get("kind")
+    if "type" in fm:
+        errors.append("use `kind`, not `type` (Hugo reserves `type` for layouts)")
+    elif "source" in fm:
+        if kind not in (None, "link"):
+            errors.append(f"a link note ([source]) is always kind \"link\"; drop kind = {kind!r}")
+    elif kind is None:
+        errors.append(f"missing kind: one of {sorted(kinds - {'link'})} (data/note-types.toml)")
+    elif kind == "link":
+        errors.append('kind = "link" needs a [source] table')
+    elif kind not in kinds:
+        errors.append(f"unknown kind {kind!r}: use one of {sorted(kinds - {'link'})} (data/note-types.toml)")
     if "quote" in fm:
         errors.append("[quote] is now [source] (same author, url, context); "
                       "put the quoted words in > blockquotes in the body")
-    if unknown := set(fm) - NOTE_KEYS - {"quote"}:
+    if unknown := set(fm) - NOTE_KEYS - {"quote", "type"}:
         errors.append(f"unknown keys: {sorted(unknown)}")
     if "source" in fm:
         s = fm["source"]

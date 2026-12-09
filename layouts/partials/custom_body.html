@@ -1,3 +1,12 @@
+{{- /* Relative note dates (partials/til/date.html) on pages that list or
+       show notes: the Notes section, tag and series pages. GitHub's
+       relative-time element, vendored in assets/js/vendor/ (MIT). Without
+       it the dates stay absolute. */ -}}
+{{- if or (eq .Section "til") (in (slice "term" "taxonomy") .Kind) }}
+{{- with resources.Get "js/vendor/relative-time-element-5.5.0.js" }}{{ with . | minify | fingerprint }}
+<script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}{{ end }}
+{{- end }}
 <script>
   /* Scroll reveal. */
   (function () {

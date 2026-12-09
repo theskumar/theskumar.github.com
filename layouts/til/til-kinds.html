@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{/* /til/type/: the note types, in data/note-types.toml order, with counts. */}}
+{{ partial "til/head.html" (dict "active" "" "title" .Title "lede" .Params.lede) }}
+<div class="index">
+  <ul class="blog-posts kind-list">
+    {{ range (index hugo.Data "note-types").types }}
+    {{ with site.GetPage (printf "/til/type/%s" .id) }}
+    {{ $t := partial "til/kind-info.html" .Params.kind }}
+    <li class="entry">
+      <a href="{{ .RelPermalink }}">
+        <div class="entry-row">
+          <span class="entry-title"><span class="note-kind-mark" style="{{ printf "--kind-color: var(%s)" $t.color | safeCSS }}" aria-hidden="true"></span>{{ .Title }}</span>
+          <span class="entry-meta">{{ len .Params.notes }} note{{ if ne (len .Params.notes) 1 }}s{{ end }}</span>
+        </div>
+        <p class="entry-desc">{{ $t.description }}</p>
+      </a>
+    </li>
+    {{ end }}
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

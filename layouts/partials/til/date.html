@@ -1,0 +1,9 @@
+{{- /* A note's date as a relative time ("3 days ago", "yesterday") for up
+       to 30 days, then the absolute date ("Dec 8, 2026"), drawn by GitHub's
+       relative-time element (assets/js/vendor/; loaded by custom_body.html).
+       The text inside is the absolute date: it shows until the script runs,
+       and without JS. The element sets a tooltip with the full date and
+       time. Feeds, Markdown copies and llms.txt print absolute dates
+       themselves and do not use this. Context: a time.Time. */ -}}
+<time datetime="{{ .Format "2006-01-02" }}"><relative-time datetime="{{ .UTC.Format "2006-01-02T15:04:05Z" }}" format="relative" threshold="P30D" precision="day" prefix="" month="short" day="numeric" year="numeric" lang="en">{{ .Format "Jan 2, 2006" }}</relative-time></time>
+{{- /**/ -}}

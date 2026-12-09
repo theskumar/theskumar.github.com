@@ -1,0 +1,9 @@
+{{- /* A note's type id ("link", "tool", "idea", "observation"), or "".
+       A note with [source] is always "link"; any other note takes its
+       front matter `kind` (data/note-types.toml lists the types;
+       scripts/check-til.py checks them). The only place this rule lives.
+       Context: the note's params: a page's .Params, or a front matter map
+       (partials/til/note-index.html). */ -}}
+{{- $k := "" -}}
+{{- if .source }}{{ $k = "link" }}{{ else }}{{ with .kind }}{{ $k = . }}{{ end }}{{ end -}}
+{{- return $k -}}
