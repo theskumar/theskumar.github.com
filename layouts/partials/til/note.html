@@ -1,8 +1,8 @@
 {{/* A note in a list (home, week, source, tag and series pages), shown in
      full. Three zones:
-       margin  the date, relative for 30 days (partials/til/date.html)
-       middle  type label (partials/til/kind-label.html), title, body;
-               a link note adds its source line
+       margin  type label (partials/til/kind-label.html) above the date,
+               relative for 30 days (partials/til/date.html)
+       middle  title, body; a link note adds its source line
        foot    tags, then "Discuss ↗" (the Mastodon thread, if any)
      Phones put the type label and the date on one row above the title.
      The id keeps old /til/weekly/…html#anchor links working.
@@ -15,15 +15,20 @@
 {{ $h := .h | default 2 }}
 {{ $src := partial "til/source.html" $p }}
 <li id="{{ $p.Params.anchor | default $p.File.ContentBaseName }}" class="note{{ if $src }} is-link{{ end }}">
-  {{- with partial "til/kind-label.html" $p }}<div class="note-kind-row">{{ . }}</div>{{ end }}
+  <div class="note-meta">
+    {{- with partial "til/kind-label.html" $p }}{{ . }}{{ end }}
+    {{- if $src }}
+    <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="Note page: {{ partial "page-title.html" $p }}, {{ $p.Date.Format "Jan 2, 2006" }}">{{ partial "til/date.html" $p.Date }}</a>
+    {{- else }}
+    <span class="note-date">{{ partial "til/date.html" $p.Date }}</span>
+    {{- end }}
+  </div>
   {{- with $src }}
-  <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="Note page: {{ partial "page-title.html" $p }}, {{ $p.Date.Format "Jan 2, 2006" }}">{{ partial "til/date.html" $p.Date }}</a>
   <div class="note-head">
     <h{{ $h }} class="note-title">{{ partial "til/source-title.html" . }}</h{{ $h }}>
     {{ partial "til/source-line.html" (dict "src" . "here" $.onSource) }}
   </div>
   {{- else }}
-  <span class="note-date">{{ partial "til/date.html" $p.Date }}</span>
   <h{{ $h }} class="note-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h{{ $h }}>
   {{- end }}
   <div class="note-body">{{ $p.Content }}</div>

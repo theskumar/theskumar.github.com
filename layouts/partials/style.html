@@ -991,7 +991,7 @@
      note's margin holds the same one thing. */
   .notes-list > .note {
       display: grid; grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: "kind date" "title title" "body body" "foot foot";
+      grid-template-areas: "meta meta" "title title" "body body" "foot foot";
       padding: var(--space-6) 0; border-bottom: 1px solid var(--hairline);
   }
   .notes-list > .note:first-child { padding-top: var(--space-2); }
@@ -1000,7 +1000,6 @@
   .note-title a { color: var(--heading); text-decoration: none; }
   .note-title a:hover { color: var(--accent); }
   .note-date {
-      grid-area: date; margin-bottom: 0.45rem; justify-self: end; align-self: center;
       font-family: var(--font-mono); font-size: var(--text-label); color: var(--muted);
       text-transform: uppercase; letter-spacing: var(--tracking-meta);
   }
@@ -1040,11 +1039,16 @@
   }
   a.note-domain:hover .domain-count { background: var(--border-strong); color: var(--heading); }
   .is-link .note-body blockquote { font-style: normal; color: var(--text); }
-  /* Note type label (partials/til/kind-label.html): a small square in the
-     type's color, then the name in muted uppercase mono. Phones: one row
-     above the note, label left, date right. Wide screens: the date in the
-     margin, the label above the title on the same line. */
-  .note-kind-row { grid-area: kind; align-self: center; margin-bottom: 0.45rem; }
+  /* The margin block (.note-meta): what and when. The type label
+     (partials/til/kind-label.html) is a small square in the type's color,
+     then the name in muted uppercase mono. Phones: one row above the
+     note, label left, date right. Wide screens: the left margin, label
+     on the title's line, date under it. */
+  .note-meta {
+      grid-area: meta; display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-1) var(--space-3); margin-bottom: 0.45rem;
+  }
+  .note-meta .note-date:only-child { margin-left: auto; }
   .note-kind {
       display: inline-flex; align-items: center; gap: 0.6em;
       font-family: var(--font-mono); font-size: var(--text-label); font-weight: 500;
@@ -1061,13 +1065,15 @@
   @media (min-width: 760px) {
       .notes-list > .note {
           grid-template-columns: var(--margin-col) minmax(0, var(--measure));
-          grid-template-areas: "date kind" ". title" ". body" ". foot";
+          grid-template-areas: "meta title" "meta body" ". foot";
+          grid-template-rows: auto 1fr auto;
           column-gap: var(--margin-gap);
       }
-      .note-date { justify-self: start; align-self: baseline; margin: 0; }
-      .note-kind-row { align-self: baseline; margin-bottom: var(--space-2); }
-      /* A note without a type: the date sits on the title's line. */
-      .notes-list > .note:not(:has(.note-kind-row)) { grid-template-areas: "date title" ". body" ". foot"; }
+      .note-meta {
+          flex-direction: column; align-items: flex-start; justify-content: flex-start;
+          gap: var(--space-1); margin: 0; align-self: baseline;
+      }
+      .note-meta .note-date:only-child { margin-left: 0; }
       .note-title, .note-head { align-self: baseline; }
   }
   /* Foot row under the body: tags, then "Discuss ↗" (the Mastodon thread). */
