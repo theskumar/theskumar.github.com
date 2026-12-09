@@ -1,0 +1,10 @@
+{{- /* A page's title as readers see it. A link note (a note with
+       [source]) is titled with its heading: the source's title, else
+       "<author> on <site>" (partials/til/source.html holds that rule).
+       Every other page, plain notes included, uses its own title.
+       Used for the HTML title, Open Graph, Twitter and schema.org tags,
+       the social card, lists, pagers, feeds, llms.txt and Markdown copies.
+       Context: the page. */ -}}
+{{- $t := .Title -}}
+{{- if eq .Section "til" }}{{ with partial "til/source.html" . }}{{ $t = .title }}{{ end }}{{ end -}}
+{{- return $t -}}

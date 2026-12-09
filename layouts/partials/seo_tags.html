@@ -1,7 +1,9 @@
 {{/* Description, Open Graph, Twitter and schema.org tags. Copied from
      hugo-bearblog when the theme was removed; the card images come from
-     partials/_funcs/get-page-images.html. */}}
+     partials/_funcs/get-page-images.html. The three tag sets are copies of
+     Hugo's embedded ones in partials/seo/, so the title comes from
+     partials/page-title.html. */}}
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary | plainify | htmlUnescape | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}" />
-{{ template "_internal/opengraph.html" . }}
-{{ template "_internal/twitter_cards.html" . }}
-{{ template "_internal/schema.html" . }}
+{{ partial "seo/opengraph.html" . }}
+{{ partial "seo/twitter_cards.html" . }}
+{{ partial "seo/schema.html" . }}

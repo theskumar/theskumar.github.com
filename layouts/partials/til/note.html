@@ -14,7 +14,7 @@
 {{ $src := partial "til/source.html" $p }}
 <li id="{{ $p.Params.anchor | default $p.File.ContentBaseName }}" class="note{{ if $src }} is-link{{ end }}">
   {{- with $src }}
-  <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="Note page: {{ $p.Title }}, {{ $p.Date.Format "Jan 2, 2006" }}"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></a>
+  <a class="note-date" href="{{ $p.RelPermalink }}" aria-label="Note page: {{ partial "page-title.html" $p }}, {{ $p.Date.Format "Jan 2, 2006" }}"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></a>
   <div class="note-head">
     <h{{ $h }} class="note-title">{{ partial "til/source-title.html" . }}</h{{ $h }}>
     {{ partial "til/source-line.html" (dict "src" . "here" $.onSource) }}

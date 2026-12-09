@@ -56,7 +56,7 @@
 {{- /* The default image (static/images/og.png) shows About's tagline; redraw it when the tagline changes. */}}
 {{- $alt := printf "Saurabh Kumar: %s" ((site.GetPage "/about").Params.tagline | default "") }}
 {{- with partialCached "og/card.html" . .RelPermalink }}
-{{- $alt = printf "%s by Saurabh Kumar: %s" (cond (eq $.Type "blog") "Post" "Note") ($.Title | plainify) }}
+{{- $alt = printf "%s by Saurabh Kumar: %s" (cond (eq $.Type "blog") "Post" "Note") (partial "page-title.html" $ | plainify) }}
 {{- end }}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">

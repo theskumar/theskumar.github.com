@@ -10,8 +10,8 @@
 {{ $notes := partial "til/notes.html" . }}
 {{ $idx := -1 }}
 {{ range $i, $n := $notes }}{{ if eq $n $ }}{{ $idx = $i }}{{ end }}{{ end }}
-{{ $newer := false }}{{ if gt $idx 0 }}{{ with index $notes (sub $idx 1) }}{{ $newer = dict "url" .RelPermalink "text" (.Title | truncate 48) }}{{ end }}{{ end }}
-{{ $older := false }}{{ with index $notes (add $idx 1) | default false }}{{ $older = dict "url" .RelPermalink "text" (.Title | truncate 48) }}{{ end }}
+{{ $newer := false }}{{ if gt $idx 0 }}{{ with index $notes (sub $idx 1) }}{{ $newer = dict "url" .RelPermalink "text" (partial "page-title.html" . | truncate 48) }}{{ end }}{{ end }}
+{{ $older := false }}{{ with index $notes (add $idx 1) | default false }}{{ $older = dict "url" .RelPermalink "text" (partial "page-title.html" . | truncate 48) }}{{ end }}
 {{ $src := partial "til/source.html" . }}
 {{ $meta := slice }}
 {{ with partial "til/week-of.html" . }}{{ $meta = $meta | append (printf `<a href="%s">Week of %s</a>` .RelPermalink ((time.AsTime .Params.week).Format "Jan 2")) }}{{ end }}

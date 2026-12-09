@@ -21,5 +21,5 @@ Saurabh Kumar is a Principal Engineer at Fueled. The site has long posts (Writin
 ## Notes
 
 {{ range partial "til/notes.html" . -}}
-- [{{ .Title }}]({{ template "md" . }}): {{ .Date.Format "Jan 2, 2006" }}
+- [{{ partial "page-title.html" . }}]({{ template "md" . }}): {{ .Date.Format "Jan 2, 2006" }}
 {{ end -}}

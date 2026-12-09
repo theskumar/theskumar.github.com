@@ -47,7 +47,7 @@
   {{- $cover := resources.Get (printf "diagrams/%s/cover.png" $p.File.ContentBaseName) }}
 
   {{- /* Title. Long titles get a smaller size; 150+ characters are cut. */}}
-  {{- $title := $p.Title | plainify | htmlUnescape | truncate 150 "…" | htmlUnescape }}
+  {{- $title := partial "page-title.html" $p | plainify | htmlUnescape | truncate 150 "…" | htmlUnescape }}
   {{- $size := 68 }}{{ $y := 24 }}{{ $ls := 26 }}
   {{- if gt (strings.RuneCount $title) (cond (ne $cover nil) 28 90) }}{{ $size = 56 }}{{ $y = 23 }}{{ $ls = 21 }}{{ end }}
   {{- /* Beside cover art, the column is narrow: very long titles go smaller still. */}}

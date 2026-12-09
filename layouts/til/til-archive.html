@@ -11,7 +11,7 @@
       <li class="entry">
         <a href="{{ .RelPermalink }}">
           <div class="entry-row">
-            <span class="entry-title">{{ .Title }}</span>
+            <span class="entry-title">{{ partial "page-title.html" . }}</span>
             <span class="entry-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time></span>
           </div>
         </a>

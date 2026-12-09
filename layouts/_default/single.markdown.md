@@ -17,7 +17,7 @@
 {{- if eq .Layout "projects" }}{{ $body = printf "%s%s" (strings.TrimRight "\n" $body) (partial "projects-markdown.md" .) }}{{ end -}}
 {{- $body = replaceRE `\]\(/` (printf "](%s/" $base) $body -}}
 {{- $body = replaceRE `(?m)^(\[[^\]]+\]:\s*)/` (printf "${1}%s/" $base) $body -}}
-# {{ .Title }}
+# {{ partial "page-title.html" . }}
 
 {{ delimit $meta " · " }}
 

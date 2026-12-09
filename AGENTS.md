@@ -51,7 +51,7 @@ One file per note: `content/til/<unix-ts>.md`, published at `/til/<unix-ts>/`. T
 
 ```toml
 +++
-title = "EmbeddingGemma 2"           # page title only; safe to change
+title = "EmbeddingGemma 2"           # the title; safe to change (a link note shows its heading instead)
 date = 2026-10-19T12:00:00Z          # UTC; must match the filename's timestamp
 tags = ["ai", "rag"]                 # from data/tags.json
 mastodon = "117465622405124446"      # optional: status ID of a hand-made post; shows a "Discuss" link
@@ -70,7 +70,7 @@ Markdown body.
   context = "interviewing Thomas Nagel"           # optional, one line (Markdown)
   ```
 
-  The note is titled with the source, linked to `url` with a ↗ arrow: `title` from `[source]`, else "<author> on <site>" (`partials/til/site-name.html` maps known domains to names, such as `x.com` to "X"; other domains are used as is). Under it, the source line: author (left out when the heading already names them), context, domain. The domain shows only there: with 2 or more notes from the site it links to the source page and carries the count as a small chip; with 1 it is plain text. The date links to the note's page. A note's own `title` stays its page title (HTML title, archive, pager, social card). `[quote]`, the old one-quote format, is gone: `check-til.py` rejects it.
+  The note is titled with the source, linked to `url` with a ↗ arrow: `title` from `[source]`, else "<author> on <site>" (`partials/til/site-name.html` maps known domains to names, such as `x.com` to "X"; other domains are used as is). Under it, the source line: author (left out when the heading already names them), context, domain. The domain shows only there: with 2 or more notes from the site it links to the source page and carries the count as a small chip; with 1 it is plain text. The date links to the note's page. That heading is the link note's title everywhere: HTML title, Open Graph, Twitter and schema.org tags, social card, archive, pagers, feeds, `llms.txt`, Markdown copy. `layouts/partials/page-title.html` is the one place that picks it; use it, not `.Title`, wherever a note's title is shown. A link note's front matter `title` is only a fallback (`check-til.py` still requires it); set it to the heading so the file matches the site. `layouts/partials/seo/` holds copies of Hugo's embedded Open Graph, Twitter and schema.org templates, changed only to take the title from that partial; refresh them when Hugo is upgraded. `[quote]`, the old one-quote format, is gone: `check-til.py` rejects it.
 - Every note in a list has three zones (`partials/til/note.html`): the date in the margin; title, source line and body in the middle; a foot row with tags, then "Discuss ↗" (the Mastodon thread; `partials/til/discuss-link.html`). No foot row when a note has neither.
 - A link note's page ends with "More from this source" (`partials/til/more-from.html`): up to 5 other notes from the domain, then "All N notes" when there are more.
 - Domain: the url's host, lower case, without `www.` (`partials/til/domain.html`; the only place that computes it). `partials/til/source.html` gathers a link note's source for templates; `source-title.html` and `source-line.html` draw it.

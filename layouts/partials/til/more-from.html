@@ -10,7 +10,7 @@
   <h2 class="list-label" id="more-from-label">More from this source</h2>
   <ul>
     {{- range first 5 . }}
-    <li><a href="{{ .RelPermalink }}"><span class="more-from-title">{{ (partial "til/source.html" .).title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a></li>
+    <li><a href="{{ .RelPermalink }}"><span class="more-from-title">{{ partial "page-title.html" . }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></a></li>
     {{- end }}
   </ul>
   {{- if gt (len .) 5 }}
