@@ -4,3 +4,4 @@ resources/
 
 # Pi Pocket design system: commit the sources, not the compiled output
 .pi/design/dist/
+.DS_Store

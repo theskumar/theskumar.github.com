@@ -118,7 +118,7 @@ Every regular page (posts, notes, About, Now, Projects) also renders `<page URL>
 
 ## Deploy
 
-Push to `main` → GitHub Actions (`hugo-deploy.yml`) → `scripts/check-til.py` → `scripts/check-tokens.py` → `scripts/diagrams.py check` → `hugo --minify` (Hugo pinned to 0.168.0) → GitHub Pages.
+Push to `main` → GitHub Actions (`hugo-deploy.yml`) → `scripts/check-til.py` → `scripts/check-tokens.py` → `scripts/diagrams.py check` → `hugo --minify` (Hugo pinned to 0.172.0) → GitHub Pages.
 
 Nothing posts to social media automatically. Saurabh posts by hand (X, Mastodon, LinkedIn). To link a note to its Mastodon thread, set `mastodon` to the status ID in the note's front matter.
 

@@ -19,7 +19,7 @@ cd saurabh-kumar.com
 hugo server -D --openBrowser
 ```
 
-> Requires [Hugo](https://gohugo.io/installation/) 0.168.0, the version CI pins.
+> Requires [Hugo](https://gohugo.io/installation/) 0.172.0, the version CI pins.
 
 ## Writing a New Post
 
