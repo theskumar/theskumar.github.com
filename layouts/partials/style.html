@@ -1238,6 +1238,10 @@
      the portrait is small, so no printed-ink treatment or lettering.
      The holes are cut with a mask (real gaps, so the shadow follows them). */
   .hello-stamp { --w: clamp(4.6rem, 20vw, 5.8rem); --p: calc(var(--w) / 10); position: relative; width: var(--w); align-self: start; margin: calc(-1 * var(--space-1)) calc(-1 * var(--space-1)) 0 0; }
+  /* Firefox draws the part of the stamp that sticks out past the card even when
+     the front faces away: hide it once the card has turned past edge-on. */
+  .hello-stamp { transition: visibility 0s 0.2s; }
+  .is-flipped .hello-stamp { visibility: hidden; }
   .hello-stamp .stamp { transform: rotate(4deg); filter: drop-shadow(0 1px 1px light-dark(rgba(46,38,23,0.28), rgba(0,0,0,0.5))) drop-shadow(0 3px 6px light-dark(rgba(46,38,23,0.12), rgba(0,0,0,0.35))); }
   .stamp-paper {
       height: calc(var(--p) * 12); box-sizing: border-box; padding: calc(var(--p) * 0.8);
@@ -1323,13 +1327,13 @@
   .hello-turn svg { transform: translateY(1px); width: 22px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
   .hello-turn .to-front, .hello-turn[aria-pressed="true"] .to-back { display: none; }
   .hello-turn[aria-pressed="true"] .to-front { display: inline; }
-  /* A compact pair, centred: the card is the page, the button only serves it. */
+  /* A compact row, centred: the card is the page, the button only serves it. */
   .hello-actions { display: flex; justify-content: center; gap: var(--space-2); }
   /* Letter-spacing leaves a gap after the last letter; the same space in front centres the label. */
   .hello-cta { justify-content: center; min-height: var(--tap); padding-left: calc(1.35em + var(--tracking-caps)); }
-  .hello-share { min-width: var(--tap); min-height: var(--tap); justify-content: center; padding: 0; cursor: pointer; background: none; }
+  .hello-share, .hello-save { min-width: var(--tap); min-height: var(--tap); justify-content: center; padding: 0; cursor: pointer; background: none; }
   /* The arrow is the heavy part of this icon and sits high: nudge it to the optical centre. */
-  .hello-share svg { transform: translateY(-1px); width: var(--space-4); height: var(--space-4); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .hello-share svg, .hello-save svg { transform: translateY(-1px); width: var(--space-4); height: var(--space-4); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .hello-cta svg { width: var(--space-4); height: var(--space-4); flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
   .hello-sign { display: flex; justify-content: center; gap: var(--space-2); padding: var(--space-4) 0 120px; font-family: var(--font-mono); font-size: var(--text-label); letter-spacing: var(--tracking-mono); color: var(--muted); }
   .hello-sign a { color: var(--muted); }

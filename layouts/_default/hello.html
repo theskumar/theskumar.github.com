@@ -54,18 +54,16 @@
             </svg>
           </div>
           <ul class="hello-lines">
-            <li class="write" style="--i:4"><span class="lead">Message me on </span><a href="{{ $wa }}">WhatsApp</a></li>
-            <li class="write" style="--i:5"><span class="lead">or write to </span><a href="mailto:hello@saurabh-kumar.com">hello@saurabh-kumar.com</a></li>
-            <li class="write" style="--i:6"><span class="lead">Home is </span>Ghaziabad, Delhi NCR</li>
+            <li class="write" style="--i:4"><span class="lead">Write to </span><a href="mailto:hello@saurabh-kumar.com">hello@saurabh-kumar.com</a></li>
+            <li class="write" style="--i:5"><span class="lead">Home is </span>Ghaziabad, Delhi NCR</li>
           </ul>
         </section>
         <section class="hello-side hello-back" aria-label="Back of the card" inert>
           <div class="hello-story">
             <p class="hello-greet">A little about me</p>
             <dl class="hello-facts">
-              <div><dt>Work</dt><dd>Building software at Fueled since 2012. These days I help teams put AI to work.</dd></div>
-              <div><dt>Home</dt><dd>With my wife, our son Amay, and Hachi the dog.</dd></div>
-              <div><dt>Next</dt><dd>A second home in the hills, in Dehradun.</dd></div>
+              <div><dt>Work</dt><dd>Building software since 2012. These days I help teams put AI to work.</dd></div>
+              <div><dt>Family</dt><dd>My wife, our son Amay, and Hachi the dog.</dd></div>
             </dl>
           </div>
           {{- /* The places, drawn as a route: the line draws on when the card turns. */}}
@@ -85,12 +83,15 @@
         </section>
       </div>
     </div>
-    <button class="hello-turn write" style="--i:7" id="hello-turn" type="button" aria-controls="hello-card" aria-pressed="false">
+    <button class="hello-turn write" style="--i:6" id="hello-turn" type="button" aria-controls="hello-card" aria-pressed="false">
       <span class="to-back">turn it over</span><span class="to-front">turn it back</span>
       <svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1.5 6.4C6 5.4 11 6.8 17.6 5.9M13.6 2.2c1.4 1.4 2.8 2.6 4.3 3.7-1.6 1.1-3 2.4-4.5 3.9"/></svg>
     </button>
-    <div class="hello-actions write" style="--i:8">
+    <div class="hello-actions write" style="--i:7">
       <a class="btn btn-primary hello-cta" href="{{ $wa }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>Message on WhatsApp</a>
+      <a class="btn btn-ghost hello-save" href="{{ "saurabh-kumar.vcf" | relURL }}" download="Saurabh Kumar.vcf" aria-label="Save contact" title="Save contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.4 0 2.6.3 3.6 1M18 14v6M15 17h6"/></svg>
+      </a>
       <button class="btn btn-ghost hello-share" id="hello-share" type="button" aria-haspopup="dialog" aria-label="Share this card">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12.5V20h14v-7.5"/></svg>
       </button>

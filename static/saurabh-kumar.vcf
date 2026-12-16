@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Kumar;Saurabh;;;
+FN:Saurabh Kumar
+ORG:Fueled
+TITLE:Principal Engineer
+EMAIL;TYPE=INTERNET:hello@saurabh-kumar.com
+item1.URL:https://wa.me/qr/PO6NQSFID62GD1
+item1.X-ABLabel:WhatsApp
+item2.URL:https://saurabh-kumar.com/hello/
+item2.X-ABLabel:Card
+ADR;TYPE=HOME:;;;Ghaziabad;Uttar Pradesh;;India
+END:VCARD
