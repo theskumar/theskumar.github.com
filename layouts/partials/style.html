@@ -1212,6 +1212,7 @@
       background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
       box-shadow: 0 10px 34px light-dark(rgba(46,38,23,0.1), rgba(0,0,0,0.4));
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      isolation: isolate; /* keeps the postmark's blend inside the side; without it Firefox flattens the 3D flip */
   }
   /* Ember edge, like the spine of a printed card. */
   .hello-side::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: var(--space-1); background: var(--accent); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
